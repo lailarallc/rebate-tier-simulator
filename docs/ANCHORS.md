@@ -71,4 +71,5 @@ Vendored files are hash-checked against `vendor/*/MANIFEST.json` by `tests/test_
 - **Quote:** "has grown by a certain volume, value or percentage above a specified baseline"
 - **Not supported by this page:** the claim that volume rebates mostly pay for business the
   customer would buy anyway. Do not cite A6 for it.
-- **Used by:** view 5 framing of the growth hurdle. No rate or hurdle taken.
+- **Used by:** nothing on the page. Owner removed the vendor citation 2026-12-12 (D18); the
+  growth sentence in view 5 now stands without a source. Kept here as the record of what was read.

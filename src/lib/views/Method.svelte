@@ -79,12 +79,6 @@
 				>, IIE Transactions, 2012. They find the supplier "at least as well off under the optimal incremental discount
 				schedule", with the advantage shrinking as breakpoints multiply.
 			</li>
-			<li>
-				Growth rebates against a baseline: Amanda Groves,
-				<a href="https://www.enable.com/blog/volume-incentive-rebate-examples" target="_blank" rel="noopener"
-					>"Volume Incentive Rebate Management and Examples"</a
-				>, Enable, 2024. Enable sells rebate software.
-			</li>
 		</ul>
 
 		<h3>What the sources say</h3>
@@ -101,10 +95,7 @@
 			{formatCents(jumpAt(4, PUBLISHED))}; the page shows what switching the other two tiers would cost or save, and leaves
 			the choice to the program owner.
 		</p>
-		<p>
-			Groves, writing for Enable, describes growth rebates as paying for growth above a baseline. Galewick's growth bonus
-			does that against the same quarter of 2024. Enable sells rebate software; no figure on this page depends on it.
-		</p>
+		<p>Growth rebates pay for growth above a baseline. Galewick's growth bonus does that against the same quarter of 2024.</p>
 	</div>
 </section>
 
