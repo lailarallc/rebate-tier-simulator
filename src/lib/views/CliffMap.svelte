@@ -5,6 +5,9 @@
 	import { formatCents, formatCompact, formatDollars } from '../copy.js';
 
 	let { result, design, quarter, onquarter } = $props();
+	// Annual reset (U10): one period, the year, against annual thresholds; no quarter to pick.
+	const annual = $derived(result.reset === 'annual');
+	const when = $derived(annual ? 'in 2025' : `in Q${quarter}`);
 
 	let width = $state(640);
 	const ROW = 26;
@@ -17,27 +20,28 @@
 
 	// The axis spans every quarter, so switching quarter never rescales; it grows only when a
 	// threshold is dragged past the largest volume.
-	const allMax = $derived(Math.max(...result.members.flatMap((m) => m.quarters.map((q) => q.volume))));
+	const allMax = $derived(Math.max(...result.members.flatMap((m) => (m.year ? [m.year.volume] : m.quarters.map((q) => q.volume)))));
 	const axisMax = $derived(Math.ceil((Math.max(allMax, design.thresholds[2]) * 1.06) / AXIS_STEP) * AXIS_STEP);
 	const plotW = $derived(Math.max(120, width - LEFT - RIGHT));
 	const x = (v) => LEFT + (Math.max(0, v) / axisMax) * plotW;
 
 	const rows = $derived(
 		result.members
-			.map((m) => ({ id: m.id, name: m.name, ...m.quarters[quarter - 1] }))
+			.map((m) => ({ id: m.id, name: m.name, ...(m.year ?? m.quarters[quarter - 1]) }))
 			.sort((a, b) => b.volume - a.volume || a.name.localeCompare(b.name))
 	);
 	const height = $derived(TOP + rows.length * ROW + BOTTOM);
 	const inReach = $derived(rows.filter((r) => r.nearCliff));
 	const ticks = $derived.by(() => {
-		const step = width < 480 ? 20_000_000 : 10_000_000;
 		const out = [];
-		for (let v = 0; v <= axisMax; v += step) out.push(v);
+		for (let v = 0; v <= axisMax; v += tickStep) out.push(v);
 		return out;
 	});
 	const jumps = $derived([2, 3, 4].map((k) => ({ k, cents: jumpAt(k, design) })));
 	const labelAnchor = (px) => (px > width / 2 ? 'end' : 'start');
 	const labelDx = (px) => (px > width / 2 ? -4 : 4);
+	// The axis steps grow with annual volumes so the tick labels stay apart.
+	const tickStep = $derived((width < 480 ? 2 : 1) * (annual ? 40_000_000 : 10_000_000));
 	// Each mark carries its own label: name and volume, on whichever side of the mark has room.
 	// On a narrow chart a full name may fit on neither side; the first word is unique among the
 	// 20 distributors, and the full name is in the table and the list below.
@@ -55,10 +59,11 @@
 <section class="cliff" id="cliff-map" aria-labelledby="cliff-title">
 	<h2 id="cliff-title" class="ll-section-title">Who sits just short of a threshold</h2>
 	<p class="lede">
-		One quarter at a time, since tiers reset every quarter. A distributor is within reach when its volume is at least
-		90% of a threshold and below it. Drag a threshold and the marks move.
+		{annual ? 'The whole year at once, since tiers reset once a year in this design.' : 'One quarter at a time, since tiers reset every quarter.'}
+		A distributor is within reach when its volume is at least 90% of a threshold and below it. Drag a threshold and the marks move.
 	</p>
 
+	{#if !annual}
 	<div class="quarters" role="radiogroup" aria-label="Quarter shown in the cliff map">
 		{#each [1, 2, 3, 4] as q (q)}
 			<button type="button" role="radio" aria-checked={quarter === q} class:selected={quarter === q} onclick={() => onquarter(q)}
@@ -66,16 +71,17 @@
 			>
 		{/each}
 	</div>
+	{/if}
 
 	<p class="count" data-testid="map-count" data-count={inReach.length}>
-		<strong>{inReach.length} of {rows.length}</strong> distributors within reach of a threshold in Q{quarter}
+		<strong>{inReach.length} of {rows.length}</strong> distributors within reach of a threshold {when}
 	</p>
 
 	<div class="plot" bind:clientWidth={width}>
 		<svg {width} {height} viewBox="0 0 {width} {height}" role="img" aria-labelledby="map-svg-title map-svg-desc">
-			<title id="map-svg-title">Q{quarter} qualifying volume by distributor, with tier thresholds</title>
+			<title id="map-svg-title">{annual ? '2025' : `Q${quarter}`} qualifying volume by distributor, with tier thresholds</title>
 			<desc id="map-svg-desc"
-				>{inReach.length} of {rows.length} distributors are within reach of a threshold in Q{quarter}. The list below the
+				>{inReach.length} of {rows.length} distributors are within reach of a threshold {when}. The list below the
 				chart names them.</desc
 			>
 			{#each design.thresholds as t, i (i)}
@@ -115,9 +121,9 @@
 		<span class="key"><svg width="14" height="14" aria-hidden="true"><rect class="band" width="14" height="14" /></svg> 90% to 100% of a threshold</span>
 	</p>
 
-	<h3 class="list-title">Within reach in Q{quarter}</h3>
+	<h3 class="list-title">Within reach {when}</h3>
 	{#if inReach.length === 0}
-		<p class="none">No distributor is within reach of a threshold in Q{quarter}.</p>
+		<p class="none">No distributor is within reach of a threshold {when}.</p>
 	{:else}
 		<ul class="reach-list">
 			{#each inReach as r (r.id)}
@@ -131,7 +137,7 @@
 	{/if}
 
 	<p class="jumps" data-testid="jumps">
-		What crossing a threshold adds to that quarter's tier payout under this design:
+		What crossing a threshold adds to that {annual ? 'year' : 'quarter'}'s tier payout under this design:
 		{#each jumps as j, i (j.k)}Tier {j.k} {formatCents(j.cents)}{i < 2 ? ', ' : '.'}{/each}
 	</p>
 	<p class="footnote">

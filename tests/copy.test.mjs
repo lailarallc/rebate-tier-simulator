@@ -65,10 +65,23 @@ test('clamp notes', () => {
 	assert.equal(copy.notes.typeWhole, 'Type a whole percent, such as 113.');
 });
 
-test('owner placeholders are exact', () => {
-	assert.deepEqual(copy.PLACEHOLDERS, {
-		intro: '[MAX: intro]',
-		verdict: '[MAX: verdict sentence]',
-		practitioner: '[MAX: practitioner note]'
-	});
+test('the one owner placeholder left is exact', () => {
+	assert.deepEqual(copy.PLACEHOLDERS, { practitioner: '[MAX: practitioner note]' });
+});
+
+test('owner copy, verbatim (2026-12-12)', () => {
+	assert.equal(copy.INTRO,
+		'Galewick Climate Systems pays 20 distributors a tiered volume rebate. Below are its published rules and its 2025 purchases, both invented for this site. Drag a threshold or a rate and watch what the program pays, who gets it, and who ends up one good quarter short of the next tier.');
+	assert.equal(copy.VERDICT_SENTENCE,
+		'A threshold does two jobs at once. It sets what the program pays, and it decides who is close enough to the next tier to chase it. The two numbers below are the second job.');
+});
+
+test('annual reset copy (U10)', () => {
+	assert.equal(copy.notes.toAnnual, 'Thresholds multiplied by four to count a full year of volume.');
+	assert.equal(copy.notes.toQuarterly, 'Thresholds divided by four to count one quarter of volume.');
+	assert.equal(copy.annualUnanchored, 'Annual reset has no published figure to check against. Galewick resets every quarter.');
+	assert.equal(copy.topTierLabel('quarterly'), 'Reach Tier 4 in at least one quarter');
+	assert.equal(copy.topTierLabel('annual'), 'Reach Tier 4 on the year');
+	const v = { totalCents: 39_650_876, deltaCents: 0, nearCliffDistributors: 6, topTierDistributors: 9, reset: 'annual' };
+	assert.equal(copy.compactVerdict(v), 'Pays $396,508.76 · same as published · 6 within reach · 9 at Tier 4 · annual reset');
 });

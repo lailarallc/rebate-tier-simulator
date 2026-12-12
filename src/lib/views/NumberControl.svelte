@@ -1,7 +1,7 @@
 <script>
 	// One numeric rule control (RULES section 3): range, minus and plus steppers, typed entry, the
 	// published value as a tick, and one line when the value was held back. Values are engine units.
-	let { id, label, value, min, max, step, published, show, toField, fromField, invalidNote, note, onchange } = $props();
+	let { id, label, value, min, max, step, published, publishedLabel = 'Published', show, toField, fromField, invalidNote, note, onchange } = $props();
 
 	let typed = $state(null); // text being typed, or null when the field mirrors the value
 	let typeError = $state(null);
@@ -68,7 +68,7 @@
 		/>
 	</div>
 	<p class="control-foot">
-		<span class="published">Published: {show(published)}</span>
+		<span class="published">{publishedLabel}: {show(published)}</span>
 		{#if typeError || note}<span class="note" role="status">{typeError ?? note}</span>{/if}
 	</p>
 </div>

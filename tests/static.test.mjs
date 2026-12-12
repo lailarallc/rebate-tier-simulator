@@ -57,7 +57,8 @@ test('pre-launch: robots noindex meta in the shell and X-Robots-Tag noindex head
 test('footer first line is the house line, verbatim', () => {
 	assert.match(src['src/routes/+layout.svelte'], /Built by <a href="https:\/\/lailarallc\.com"[^>]*>Lailara LLC<\/a>: data hygiene and process hygiene\./);
 });
-test('owner placeholders are present until the owner supplies the words', () => {
+test('the practitioner placeholder stays until the owner supplies the words; the other two are filled', () => {
 	const all = Object.values(src).join('\n');
-	for (const p of ['[MAX: intro]', '[MAX: verdict sentence]', '[MAX: practitioner note]']) assert.ok(all.includes(p), p);
+	assert.ok(all.includes('[MAX: practitioner note]'));
+	for (const p of ['[MAX: intro]', '[MAX: verdict sentence]']) assert.ok(!all.includes(p), p);
 });

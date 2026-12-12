@@ -1,6 +1,6 @@
 <script>
 	// View 1: what the current design pays, against the published rules. Figures from the engine.
-	import { PLACEHOLDERS, changeLine, formatCents, methodLine, topTierLine, withinReachLine } from '../copy.js';
+	import { VERDICT_SENTENCE, annualUnanchored, changeLine, formatCents, methodLine, topTierLabel, topTierLine, withinReachLine } from '../copy.js';
 
 	let { result, design, reason } = $props();
 	const state = $derived(result.deltaCents === 0 ? 'same' : result.deltaCents > 0 ? 'more' : 'less');
@@ -11,14 +11,15 @@
 	{#if reason}<p class="reason" role="status">{reason}</p>{/if}
 	<p class="ll-headline-number total" data-testid="total">{formatCents(result.totalCents)}</p>
 	<p class="change change-{state}" data-testid="change">{changeLine(result.deltaCents)}</p>
-	<p class="sentence">{PLACEHOLDERS.verdict}</p>
+	{#if result.reset === 'annual'}<p class="annual-note" data-testid="annual-note">{annualUnanchored}</p>{/if}
+	<p class="sentence">{VERDICT_SENTENCE}</p>
 	<dl class="figures">
 		<div>
 			<dt>Within reach of a threshold</dt>
 			<dd data-testid="near">{withinReachLine(result.nearCliffDistributors, result.distributors)}</dd>
 		</div>
 		<div>
-			<dt>Reach Tier 4 in at least one quarter</dt>
+			<dt>{topTierLabel(result.reset)}</dt>
 			<dd data-testid="top">{topTierLine(result.topTierDistributors, result.distributors)}</dd>
 		</div>
 		<div class="wide">

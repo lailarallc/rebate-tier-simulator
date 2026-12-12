@@ -1,6 +1,6 @@
 // Payout arithmetic, docs/RULES.md section 1, and the verdict figures (sections 4 to 6).
 // Pure functions: no DOM, no I/O. Views read results from here and never compute.
-import { PUBLISHED, validateDesign } from './design.js';
+import { PUBLISHED, resetOf, validateDesign } from './design.js';
 
 const MILLION = 1_000_000;
 
@@ -75,15 +75,38 @@ function evaluate(q, d) {
 	return { quarter: q.quarter, volume: v, tier, payout, nearCliff: reach !== null, reach };
 }
 
-/** Every distributor under a design: per-quarter results and a full-year total. */
+/**
+ * RULES section 8: the four quarters as one period. No growth unless every quarter has a baseline;
+ * enrolled only if enrolled in all four.
+ */
+function yearOf(m) {
+	const baselines = m.quarters.map((q) => q.baseline_cents);
+	return {
+		quarter: 0,
+		volume_cents: m.quarters.reduce((s, q) => s + q.volume_cents, 0),
+		baseline_cents: baselines.every((b) => b > 0) ? baselines.reduce((s, b) => s + b, 0) : null,
+		enrolled: m.quarters.every((q) => q.enrolled)
+	};
+}
+
+/**
+ * Every distributor under a design. Quarterly reset: per-quarter results, `year` null. Annual
+ * reset: one `year` result, `quarters` null.
+ */
 export function scoreDesign(d, volumes) {
 	assertValid(d);
 	let total = 0;
+	const annual = resetOf(d) === 'annual';
 	const members = volumes.distributors.map((m) => {
+		if (annual) {
+			const year = evaluate(yearOf(m), d);
+			total += year.payout;
+			return { id: m.id, name: m.name, quarters: null, year, enrolledAllYear: yearOf(m).enrolled, total: year.payout };
+		}
 		const quarters = m.quarters.map((q) => evaluate(q, d));
 		const memberTotal = quarters.reduce((s, q) => s + q.payout, 0);
 		total += memberTotal;
-		return { id: m.id, name: m.name, quarters, total: memberTotal };
+		return { id: m.id, name: m.name, quarters, year: null, total: memberTotal };
 	});
 	return { members, total };
 }
@@ -105,7 +128,7 @@ export function verdict(d, volumes) {
 	let nearCliffDistributors = 0;
 	let topTierDistributors = 0;
 	current.members.forEach((m, i) => {
-		const qs = enrolledQuarters(m, i);
+		const qs = m.year ? (m.enrolledAllYear ? [m.year] : []) : enrolledQuarters(m, i);
 		if (qs.some((q) => q.nearCliff)) nearCliffDistributors++;
 		if (qs.some((q) => q.tier === 4)) topTierDistributors++;
 	});
@@ -113,6 +136,7 @@ export function verdict(d, volumes) {
 		totalCents: current.total,
 		publishedTotalCents: published.total,
 		deltaCents: current.total - published.total,
+		reset: resetOf(d),
 		distributors: current.members.length,
 		nearCliffDistributors,
 		topTierDistributors,
@@ -123,6 +147,7 @@ export function verdict(d, volumes) {
 			publishedTotalCents: published.members[i].total,
 			deltaCents: m.total - published.members[i].total,
 			quarters: m.quarters,
+			year: m.year,
 			publishedQuarters: published.members[i].quarters
 		}))
 	};

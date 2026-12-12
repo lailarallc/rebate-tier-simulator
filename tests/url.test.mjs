@@ -116,3 +116,17 @@ test('resetting writes the bare path', () => {
 	w.flush();
 	assert.deepEqual(b.calls, ['/']);
 });
+
+test('U10: annual reset is p=a; thresholds are compared with the annual defaults (4x published)', () => {
+	const d = { ...pub(), reset: 'annual', thresholds: [20_280_000, 65_520_000, 131_040_000] };
+	assert.equal(encodeDesign(d), 'v=1&p=a');
+	assert.deepEqual(decodeDesign('v=1&p=a'), { design: d, reason: null });
+	const moved = { ...d, thresholds: [25_000_000, 65_520_000, 280_000_000] };
+	assert.equal(encodeDesign(moved), 'v=1&p=a&t2=250000&t4=2800000');
+	assert.deepEqual(decodeDesign(encodeDesign(moved)).design, moved);
+});
+
+test('U10: an unknown period, or an annual threshold in a quarterly link, falls back to published', () => {
+	assert.match(decodeDesign('v=1&p=m').reason, /could not be read/);
+	assert.match(decodeDesign('v=1&t4=2800000').reason, /outside the allowed range/);
+});

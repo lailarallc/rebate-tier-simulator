@@ -137,3 +137,16 @@ When a decision is overturned:
 3. Note the link in both directions
 
 This preserves the history of why something is the way it is.
+
+### 2026-12-12 — D16. Owner copy placed verbatim; the annual reset is a field absent by default.
+- **Owner:** D13 to D15 approved. Intro and verdict sentence supplied verbatim and placed in
+  `src/lib/copy.js` (INTRO, VERDICT_SENTENCE), guarded by tests/copy.test.mjs. The practitioner
+  placeholder stays until the owner supplies it.
+- **Call (U10):** a design resets quarterly unless it carries `reset: 'annual'`. Keeps the
+  published design, the 66 quarterly oracle designs and every existing URL byte-identical; the
+  oracle gained 22 annual designs drawn after them. Alternative considered: a required `reset`
+  field on every design, which would rewrite every golden and the parity check for no gain.
+- **Finding (reported, not acted on):** under the annual default (thresholds 4x), Galewick pays
+  $375,873.33, $20,635.43 less than published; 3 distributors within reach, 2 at Tier 4. Annual
+  flooring also moves some all-Tier-2 distributors by +$0.02.
+- **Review:** decided under the fork policy; flagged for Max.

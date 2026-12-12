@@ -20,9 +20,9 @@
 				return {
 					id: m.id,
 					name: m.name,
-					volume: m.quarters.reduce((s, q) => s + q.volume, 0),
+					volume: m.publishedQuarters.reduce((s, q) => s + q.volume, 0),
 					tierPublished: m.publishedQuarters.map((q) => q.tier).join(', '),
-					tierNow: m.quarters.map((q) => q.tier).join(', '),
+					tierNow: m.year ? String(m.year.tier) : m.quarters.map((q) => q.tier).join(', '),
 					published: m.publishedTotalCents,
 					now: m.totalCents,
 					delta: m.deltaCents
@@ -50,7 +50,9 @@
 		};
 		return list.sort(order[sortBy]);
 	});
+	const annual = $derived(result.reset === 'annual');
 	const tierHead = $derived(scope === 'year' ? 'Tier by quarter' : 'Tier');
+	const tierHeadNow = $derived(annual ? 'Tier for the year' : tierHead);
 	const scopeWord = $derived(scope === 'year' ? 'for 2025' : `in Q${scope}`);
 </script>
 
@@ -59,6 +61,7 @@
 	<p class="lede">Each distributor's qualifying volume, tier and payout {scopeWord}, under the published rules and under this design.</p>
 
 	<div class="controls">
+		{#if !annual}
 		<div class="scope" role="radiogroup" aria-label="Period shown in the table and the cliff map">
 			{#each scopes as [value, label] (value)}
 				<button type="button" role="radio" aria-checked={scope === value} class:selected={scope === value} onclick={() => onscope(value)}
@@ -66,6 +69,7 @@
 				>
 			{/each}
 		</div>
+		{/if}
 		<label class="sort">
 			<span>Sort</span>
 			<select bind:value={sortBy}>
@@ -85,7 +89,7 @@
 				<th role="columnheader" scope="col" class="text">Distributor</th>
 				<th role="columnheader" scope="col" class="num">Volume</th>
 				<th role="columnheader" scope="col" class="num">{tierHead}, published</th>
-				<th role="columnheader" scope="col" class="num">{tierHead}, this design</th>
+				<th role="columnheader" scope="col" class="num">{tierHeadNow}, this design</th>
 				<th role="columnheader" scope="col" class="num">Payout, published</th>
 				<th role="columnheader" scope="col" class="num">Payout, this design</th>
 				<th role="columnheader" scope="col" class="num">Change</th>
@@ -97,7 +101,7 @@
 					<th role="rowheader" scope="row" class="text" data-label="Distributor">{r.name}</th>
 					<td role="cell" class="num" data-label="Volume">{formatCents(r.volume)}</td>
 					<td role="cell" class="num" data-label="{tierHead}, published">{r.tierPublished}</td>
-					<td role="cell" class="num" data-label="{tierHead}, this design">{r.tierNow}</td>
+					<td role="cell" class="num" data-label="{tierHeadNow}, this design">{r.tierNow}</td>
 					<td role="cell" class="num" data-label="Payout, published">{formatCents(r.published)}</td>
 					<td role="cell" class="num" data-label="Payout, this design">{formatCents(r.now)}</td>
 					<td role="cell" class="num" class:moved={r.delta !== 0} data-label="Change">{formatSignedCents(r.delta)}</td>

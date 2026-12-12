@@ -2,7 +2,7 @@
 	// View 2: the five rules a program owner can change. Every change goes through applyChange in
 	// the page; this view only reports what the visitor did.
 	import NumberControl from './NumberControl.svelte';
-	import { BOUNDS, METHODS, PUBLISHED, parseRatePct } from '../engine/design.js';
+	import { BOUNDS, METHODS, PUBLISHED, RESETS, parseRatePct, resetOf, thresholdBounds } from '../engine/design.js';
 	import { formatDollars, formatRate, notes as noteText } from '../copy.js';
 
 	let { design, notes, copyStatus, onchange, onreset, oncopy } = $props();
@@ -23,9 +23,19 @@
 	}
 	const wholeFrom = (text) => (/^\d{1,3}$/.test(text.replace(/[\s%]/g, '')) ? Number(text.replace(/[\s%]/g, '')) : null);
 	const methodWord = { retroactive: 'Retroactive', incremental: 'Incremental' };
-	const methodHelp = {
-		retroactive: 'The rate pays on every dollar of the quarter.',
+	const annual = $derived(resetOf(design) === 'annual');
+	const period = $derived(annual ? 'year' : 'quarter');
+	const tb = $derived(thresholdBounds(design));
+	// Annual mode has no published thresholds; the tick marks the annual default, 4x published.
+	const thresholdMark = (k) => (annual ? PUBLISHED.thresholds[k - 2] * 4 : PUBLISHED.thresholds[k - 2]);
+	const methodHelp = $derived({
+		retroactive: `The rate pays on every dollar of the ${period}.`,
 		incremental: 'The rate pays only on dollars above the threshold.'
+	});
+	const resetWord = { quarterly: 'Quarterly', annual: 'Annual' };
+	const resetHelp = {
+		quarterly: "Tiers count each quarter's volume, then start again.",
+		annual: "Tiers count the year's volume against thresholds four times the quarterly ones. Galewick does not run it this way."
 	};
 </script>
 
@@ -38,12 +48,13 @@
 			<legend>Tier {k}</legend>
 			<NumberControl
 				id="t{k}"
-				label="Tier {k} threshold, per quarter"
+				label="Tier {k} threshold, per {period}"
 				value={design.thresholds[k - 2]}
-				min={BOUNDS.threshold.min}
-				max={BOUNDS.threshold.max}
-				step={BOUNDS.threshold.step}
-				published={PUBLISHED.thresholds[k - 2]}
+				min={tb.min}
+				max={tb.max}
+				step={tb.step}
+				published={thresholdMark(k)}
+				publishedLabel={annual ? 'Annual default' : 'Published'}
 				show={formatDollars}
 				toField={dollarsField}
 				fromField={dollarsFrom}
@@ -104,7 +115,7 @@
 		/>
 		<NumberControl
 			id="h"
-			label="Growth hurdle, share of the same quarter of 2024"
+			label={annual ? 'Growth hurdle, share of 2024' : 'Growth hurdle, share of the same quarter of 2024'}
 			value={design.hurdle_pct}
 			min={BOUNDS.hurdle.min}
 			max={BOUNDS.hurdle.max}
@@ -117,6 +128,27 @@
 			note={notes.hurdle}
 			onchange={(v, commit) => onchange({ field: 'hurdle', value: v }, commit)}
 		/>
+	</fieldset>
+
+	<fieldset>
+		<legend>Reset period</legend>
+		<div class="method" role="radiogroup" aria-labelledby="p-label">
+			<span id="p-label" class="method-label">When tiers start again</span>
+			<div class="method-options">
+				{#each RESETS as p (p)}
+					<button
+						type="button"
+						role="radio"
+						aria-checked={resetOf(design) === p}
+						class:selected={resetOf(design) === p}
+						onclick={() => onchange({ field: 'reset', value: p }, true)}
+						>{resetWord[p]}{#if p === 'quarterly'}{' '}<span class="pub-mark">(published)</span>{/if}</button
+					>
+				{/each}
+			</div>
+			<p class="method-help">{resetHelp[resetOf(design)]}</p>
+			{#if notes.reset}<p class="reset-note" role="status">{notes.reset}</p>{/if}
+		</div>
 	</fieldset>
 
 	<div class="actions">
@@ -181,6 +213,11 @@
 		font-size: 13px;
 		color: var(--ll-london-35);
 		margin: var(--ll-space-xs) 0 var(--ll-space-base);
+	}
+	.reset-note {
+		font-size: 13px;
+		color: var(--ll-london-20);
+		margin: 0 0 var(--ll-space-base);
 	}
 	.actions {
 		display: flex;

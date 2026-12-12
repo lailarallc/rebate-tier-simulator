@@ -5,7 +5,7 @@ cross-checked against the vendored engine functions (tests/test_oracle.py). For 
 vendored engine cannot express, this module is the reference the JS engine must match.
 
 Writes tests/golden/oracle-designs.json: a fixed, seeded set of designs with every
-distributor-quarter payout. The JS parity test reads it; Python never imports JS, JS never
+distributor-quarter payout (one payout per distributor for annual-reset designs). The JS parity test reads it; Python never imports JS, JS never
 imports Python.
 
 Run: python -I scripts/oracle.py
@@ -26,6 +26,8 @@ N_RANDOM = 60
 
 # RULES section 3, in engine units (cents, millionths, percent)
 T_STEP, T_MIN, T_MAX = 10_000, 10_000, 70_000_000
+T_MAX_ANNUAL = 280_000_000  # RULES section 8
+N_RANDOM_ANNUAL = 20
 R_STEP, R_MAX = 500, 100_000
 G_MAX = 30_000
 H_MIN, H_MAX = 100, 150
@@ -51,11 +53,17 @@ def published_design():
     }
 
 
+def is_annual(design):
+    return design.get("reset") == "annual"
+
+
 def validate(design):
     t, r = design["thresholds"], design["rates_ppm"]
+    t_max = T_MAX_ANNUAL if is_annual(design) else T_MAX
     ok = (
-        len(t) == 3 and len(r) == 3 and len(design["methods"]) == 3
-        and all(T_MIN <= x <= T_MAX and x % T_STEP == 0 for x in t)
+        design.get("reset", "quarterly") in ("quarterly", "annual")
+        and len(t) == 3 and len(r) == 3 and len(design["methods"]) == 3
+        and all(T_MIN <= x <= t_max and x % T_STEP == 0 for x in t)
         and t[0] < t[1] < t[2]
         and all(0 <= x <= R_MAX and x % R_STEP == 0 for x in r)
         and r[0] <= r[1] <= r[2]
@@ -101,13 +109,29 @@ def quarter_payout(q, design):
     return rule_pays(tier_of(v, design), v, design) + growth_pays(v, q["baseline_cents"], design)
 
 
+def year_of(distributor):
+    """RULES section 8: the four quarters as one period. No growth unless every quarter has a
+    baseline; enrolled only if enrolled in all four."""
+    qs = distributor["quarters"]
+    baselines = [q["baseline_cents"] for q in qs]
+    return {
+        "quarter": 0,
+        "volume_cents": sum(q["volume_cents"] for q in qs),
+        "baseline_cents": sum(baselines) if all(b and b > 0 for b in baselines) else None,
+        "enrolled": all(q["enrolled"] for q in qs),
+    }
+
+
 def score(design, volumes=VOLUMES):
+    """Payouts per distributor: four quarters, or one year when the reset is annual."""
     validate(design)
+    if is_annual(design):
+        return {d["id"]: [quarter_payout(year_of(d), design)] for d in volumes["distributors"]}
     return {d["id"]: [quarter_payout(q, design) for q in d["quarters"]] for d in volumes["distributors"]}
 
 
-def random_design(rng):
-    t = sorted(rng.sample(range(T_MIN // T_STEP, T_MAX // T_STEP + 1), 3))
+def random_design(rng, t_max=T_MAX):
+    t = sorted(rng.sample(range(T_MIN // T_STEP, t_max // T_STEP + 1), 3))
     r = sorted(rng.randint(0, R_MAX // R_STEP) * R_STEP for _ in range(3))
     return {
         "thresholds": [x * T_STEP for x in t],
@@ -131,6 +155,13 @@ def golden_designs():
         ("flat-rates", {**pub, "rates_ppm": [32_500] * 3}),
     ]
     designs = named + [(f"random-{i:02d}", random_design(rng)) for i in range(N_RANDOM)]
+    # Annual reset (U10), drawn after the quarterly designs so those stay byte-identical.
+    annual = {**pub, "thresholds": [4 * t for t in pub["thresholds"]], "reset": "annual"}
+    designs += [
+        ("annual-default", annual),
+        ("annual-all-incremental", {**annual, "methods": ["incremental"] * 3}),
+    ] + [(f"annual-random-{i:02d}", {**random_design(rng, T_MAX_ANNUAL), "reset": "annual"})
+         for i in range(N_RANDOM_ANNUAL)]
     return seed, designs
 
 

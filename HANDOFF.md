@@ -79,3 +79,16 @@ column needs `minmax(0, 1fr)`. Full-page screenshots skip content-visibility: au
 
 **Open:** real-phone reading (owner); intro, verdict sentence, practitioner note (owner); U10 reset
 toggle (last); launch = domain job, remove noindex, `npm run test:launch` green.
+
+## 2026-12-12 — Owner copy placed; U10 annual reset built
+
+**Owner:** D13-D15 approved; intro and verdict sentence supplied verbatim; practitioner note
+waits for Shawn (fallback: retitle "What the sources say" and write it from the FTC and Chen and
+Robinson anchors).
+
+**Did:** INTRO and VERDICT_SENTENCE placed verbatim (D16). U10: annual reset in engine, oracle
+(22 annual goldens), URL (`p=a`), clamp (x4 / divide by four), all views; RULES amendment 2.
+Suites: node 124, Python OK, browser 16.
+
+**Open:** practitioner note; real-phone reading; launch (domain job, remove noindex,
+`npm run test:launch`).
