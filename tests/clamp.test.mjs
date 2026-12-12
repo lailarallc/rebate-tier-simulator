@@ -34,3 +34,37 @@ test('an unknown field or method is refused', () => {
 	assert.throws(() => applyChange(pub(), { field: 'colour', value: 1 }));
 	assert.throws(() => applyChange(pub(), { field: 'method', tier: 2, value: 'marginal' }));
 });
+
+test('U10: switching to annual multiplies every threshold by four, with a note', () => {
+	const r = applyChange(pub(), { field: 'reset', value: 'annual' });
+	assert.equal(r.design.reset, 'annual');
+	assert.deepEqual(r.design.thresholds, [20_280_000, 65_520_000, 131_040_000]);
+	assert.equal(r.note, 'Thresholds multiplied by four to count a full year of volume.');
+	assert.deepEqual(validateDesign(r.design), { ok: true });
+});
+
+test('U10: switching back divides by four, rounds down to the $100 step, and restores the published design', () => {
+	const annual = applyChange(pub(), { field: 'reset', value: 'annual' }).design;
+	const back = applyChange(annual, { field: 'reset', value: 'quarterly' });
+	assert.deepEqual(back.design, pub(), 'no reset key left behind');
+	assert.equal(back.note, 'Thresholds divided by four to count one quarter of volume.');
+	const odd = { ...annual, thresholds: [20_290_000, 65_520_000, 131_040_000] };
+	assert.equal(applyChange(odd, { field: 'reset', value: 'quarterly' }).design.thresholds[0], 5_070_000);
+});
+
+test('U10: dividing by four never lets thresholds collide or pass the quarterly bound', () => {
+	const annual = { ...pub(), reset: 'annual', thresholds: [279_970_000, 279_980_000, 279_990_000] };
+	const r = applyChange(annual, { field: 'reset', value: 'quarterly' });
+	assert.deepEqual(validateDesign(r.design), { ok: true });
+	assert.deepEqual(r.design.thresholds, [69_980_000, 69_990_000, 70_000_000]);
+	const low = { ...pub(), reset: 'annual', thresholds: [10_000, 20_000, 30_000] };
+	assert.deepEqual(applyChange(low, { field: 'reset', value: 'quarterly' }).design.thresholds, [10_000, 20_000, 30_000]);
+});
+
+test('U10: in annual mode a threshold clamps to the annual bound', () => {
+	const annual = applyChange(pub(), { field: 'reset', value: 'annual' }).design;
+	const r = applyChange(annual, { field: 'threshold', tier: 4, value: 300_000_000 });
+	assert.equal(r.design.thresholds[2], 280_000_000);
+	assert.equal(r.note, 'Allowed range is $100 to $2,800,000.');
+	assert.throws(() => applyChange(annual, { field: 'reset', value: 'monthly' }));
+});

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { PUBLISHED } from '../../src/lib/engine/design.js';
 import { verdict } from '../../src/lib/engine/payout.js';
-import { formatCents } from '../../src/lib/copy.js';
+import { INTRO, VERDICT_SENTENCE, annualUnanchored, formatCents } from '../../src/lib/copy.js';
 
 const repo = fileURLToPath(new URL('../..', import.meta.url));
 const BUILD = path.join(repo, 'build');
@@ -286,5 +286,44 @@ test('performance: a scripted drag across Tier 2 updates every view under 100ms 
 	});
 	gate.drag4x = result;
 	assert.ok(result.max < 100, `slowest update ${result.max.toFixed(1)}ms`);
+	await context.close();
+});
+
+test('owner copy renders verbatim; only the practitioner placeholder remains', async () => {
+	const { context, page } = await open();
+	const text = await page.textContent('main');
+	assert.ok(text.includes(INTRO), 'intro');
+	assert.ok(text.includes(VERDICT_SENTENCE), 'verdict sentence');
+	assert.deepEqual(text.match(/\[MAX:[^\]]*\]/g), ['[MAX: practitioner note]']);
+	await context.close();
+});
+
+test('U10: annual reset scores the year, says it is unanchored, hides quarters, and toggles back to parity', async () => {
+	const { context, page, problems } = await open();
+	await page.click('button[role="radio"]:text-is("Annual")');
+	await page.waitForTimeout(400);
+	const annual = { ...PUBLISHED, reset: 'annual', thresholds: PUBLISHED.thresholds.map((t) => t * 4) };
+	const want = verdict(annual, volumes);
+	assert.equal(new URL(page.url()).search, '?v=1&p=a');
+	assert.equal(await total(page), want.totalCents);
+	assert.equal(await delta(page), want.deltaCents);
+	assert.equal(await page.textContent('[data-testid="annual-note"]'), annualUnanchored);
+	assert.match(await page.textContent('main'), /Thresholds multiplied by four to count a full year of volume\./);
+	assert.equal(await page.inputValue('#t2-range'), String(PUBLISHED.thresholds[0] * 4));
+	assert.equal(await page.$$eval('.quarters, .members .scope', (els) => els.length), 0, 'quarter pickers hidden');
+	const rows = await page.$$eval('tbody tr', (trs) => trs.map((t) => Number(t.dataset.deltaCents)));
+	assert.equal(rows.reduce((s, x) => s + x, 0), want.deltaCents);
+	const marked = await page.$$eval('g.row[data-near="true"]', (gs) => gs.map((g) => g.dataset.id).sort());
+	assert.deepEqual(marked, want.members.filter((m) => m.year.nearCliff).map((m) => m.id).sort());
+	gate.annualDefault = { totalCents: want.totalCents, deltaCents: want.deltaCents, near: want.nearCliffDistributors, top: want.topTierDistributors };
+	await page.screenshot({ path: path.join(OUT, 'annual-1440.png'), fullPage: false });
+	const reopened = await open('?v=1&p=a');
+	assert.equal(await total(reopened.page), want.totalCents);
+	await reopened.context.close();
+	await page.click('button[role="radio"]:has-text("Quarterly")');
+	await page.waitForTimeout(400);
+	assert.equal(new URL(page.url()).search, '');
+	assert.equal(await total(page), 39_650_876);
+	assert.deepEqual(problems, []);
 	await context.close();
 });

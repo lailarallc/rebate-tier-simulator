@@ -2,6 +2,8 @@
 // Money in integer cents, rates in integer millionths, hurdle in integer percent.
 
 export const METHODS = ['retroactive', 'incremental'];
+// The reset period (RULES section 8). A design without `reset` resets quarterly, as published.
+export const RESETS = ['quarterly', 'annual'];
 
 // Galewick's published rulebook (ANCHORS A1). tests/parity.test.mjs checks this equals the design
 // the Python oracle reads from the vendored parameters.json.
@@ -15,10 +17,14 @@ export const PUBLISHED = Object.freeze({
 
 export const BOUNDS = Object.freeze({
 	threshold: { min: 10_000, max: 70_000_000, step: 10_000 },
+	annualThreshold: { min: 10_000, max: 280_000_000, step: 10_000 },
 	rate: { min: 0, max: 100_000, step: 500 },
 	growth: { min: 0, max: 30_000, step: 500 },
 	hurdle: { min: 100, max: 150, step: 1 }
 });
+
+export const resetOf = (d) => d.reset ?? 'quarterly';
+export const thresholdBounds = (d) => (resetOf(d) === 'annual' ? BOUNDS.annualThreshold : BOUNDS.threshold);
 
 const onStep = (x, b) => Number.isSafeInteger(x) && x >= b.min && x <= b.max && (x - b.min) % b.step === 0;
 
@@ -30,7 +36,8 @@ export function validateDesign(d) {
 	if (!Array.isArray(t) || t.length !== 3) return fail('three thresholds required');
 	if (!Array.isArray(r) || r.length !== 3) return fail('three rates required');
 	if (!Array.isArray(m) || m.length !== 3) return fail('three methods required');
-	if (!t.every((x) => onStep(x, BOUNDS.threshold))) return fail('threshold outside bounds or off the $100 step');
+	if (!RESETS.includes(resetOf(d))) return fail('reset must be quarterly or annual');
+	if (!t.every((x) => onStep(x, thresholdBounds(d)))) return fail('threshold outside bounds or off the $100 step');
 	if (!(t[0] < t[1] && t[1] < t[2])) return fail('thresholds must rise from tier to tier');
 	if (!r.every((x) => onStep(x, BOUNDS.rate))) return fail('rate outside bounds or off the 0.05% step');
 	if (!(r[0] <= r[1] && r[1] <= r[2])) return fail('a higher tier cannot pay a lower rate');

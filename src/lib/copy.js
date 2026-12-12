@@ -2,10 +2,20 @@
 // only formats them. Pre-registered in tests/copy.test.mjs (RULES section 9).
 
 export const PLACEHOLDERS = Object.freeze({
-	intro: '[MAX: intro]',
-	verdict: '[MAX: verdict sentence]',
 	practitioner: '[MAX: practitioner note]'
 });
+
+// Owner copy, verbatim (2026-12-12). Not edited here.
+export const INTRO =
+	'Galewick Climate Systems pays 20 distributors a tiered volume rebate. Below are its published rules and its 2025 purchases, both invented for this site. Drag a threshold or a rate and watch what the program pays, who gets it, and who ends up one good quarter short of the next tier.';
+export const VERDICT_SENTENCE =
+	'A threshold does two jobs at once. It sets what the program pays, and it decides who is close enough to the next tier to chase it. The two numbers below are the second job.';
+
+export const annualUnanchored = 'Annual reset has no published figure to check against. Galewick resets every quarter.';
+
+export function topTierLabel(reset) {
+	return reset === 'annual' ? 'Reach Tier 4 on the year' : 'Reach Tier 4 in at least one quarter';
+}
 
 const DOLLAR = '$';
 const group = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -60,7 +70,8 @@ export function methodLine(methods) {
 
 export function compactVerdict(v) {
 	const change = v.deltaCents === 0 ? 'same as published' : `${formatSignedCents(v.deltaCents)} against published`;
-	return `Pays ${formatCents(v.totalCents)} · ${change} · ${v.nearCliffDistributors} within reach · ${v.topTierDistributors} at Tier 4`;
+	const annual = v.reset === 'annual' ? ' · annual reset' : '';
+	return `Pays ${formatCents(v.totalCents)} · ${change} · ${v.nearCliffDistributors} within reach · ${v.topTierDistributors} at Tier 4${annual}`;
 }
 
 export const notes = Object.freeze({
@@ -71,5 +82,7 @@ export const notes = Object.freeze({
 	range: (min, max) => `Allowed range is ${min} to ${max}.`,
 	typeDollars: 'Type a dollar amount, such as 50700.',
 	typePercent: 'Type a percent, such as 1.75.',
-	typeWhole: 'Type a whole percent, such as 113.'
+	typeWhole: 'Type a whole percent, such as 113.',
+	toAnnual: 'Thresholds multiplied by four to count a full year of volume.',
+	toQuarterly: 'Thresholds divided by four to count one quarter of volume.'
 });

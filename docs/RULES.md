@@ -144,3 +144,15 @@ compact ("$350K"). Negative amounts use a hyphen-minus, never a dash character.
 
 1. 2026-12-12: added section 9 (layout and verdict states), which U7 requires before any view
    code. No earlier section changed.
+2. 2026-12-12, before U10 code: how section 8 is shown and stored. No figure or rule changed.
+   - Switching to annual multiplies each threshold by four; switching back divides by four and
+     rounds down to the $100 step, keeping thresholds apart and inside the quarterly bound. One
+     line says which happened.
+   - In annual mode each threshold's tick marks the annual default (4x published), labelled
+     "Annual default", since no published annual threshold exists.
+   - The verdict says "Annual reset has no published figure to check against. Galewick resets
+     every quarter." The change line still compares with the published (quarterly) design.
+   - The Tier 4 count is labelled "Reach Tier 4 on the year"; the quarter pickers in the table
+     and the cliff map are hidden; the table shows each distributor's published tiers by quarter
+     beside its one annual tier.
+   - URL: `p=a`; thresholds are then written only where they differ from the annual defaults.

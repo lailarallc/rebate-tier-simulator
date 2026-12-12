@@ -5,10 +5,13 @@
 // Thresholds in whole dollars, rates in percent, m = one letter per tier (r retroactive,
 // i incremental). Only values that differ from the published design are written; the published
 // design is the empty query. Unknown keys (e.g. utm_*) are ignored.
+// Annual reset (U10) adds p=a; its thresholds are then compared with the annual defaults, four
+// times the published quarterly ones, so the annual default is ?v=1&p=a.
 import { PUBLISHED, formatRatePct, parseRatePct, validateDesign } from '../engine/design.js';
 
 export const VERSION = '1';
-const DESIGN_KEYS = ['t2', 't3', 't4', 'r2', 'r3', 'r4', 'm', 'g', 'h'];
+const DESIGN_KEYS = ['p', 't2', 't3', 't4', 'r2', 'r3', 'r4', 'm', 'g', 'h'];
+const annualDefaults = () => PUBLISHED.thresholds.map((t) => t * 4);
 const METHOD_LETTER = { retroactive: 'r', incremental: 'i' };
 const LETTER_METHOD = { r: 'retroactive', i: 'incremental' };
 
@@ -22,8 +25,11 @@ const clonePublished = () => structuredClone({
 /** Design -> query string without the leading '?'. Published design -> ''. Deterministic order. */
 export function encodeDesign(d) {
 	const pairs = [];
+	const annual = d.reset === 'annual';
+	if (annual) pairs.push(['p', 'a']);
+	const base = annual ? annualDefaults() : PUBLISHED.thresholds;
 	d.thresholds.forEach((t, i) => {
-		if (t !== PUBLISHED.thresholds[i]) pairs.push([`t${i + 2}`, String(t / 100)]);
+		if (t !== base[i]) pairs.push([`t${i + 2}`, String(t / 100)]);
 	});
 	d.rates_ppm.forEach((r, i) => {
 		if (r !== PUBLISHED.rates_ppm[i]) pairs.push([`r${i + 2}`, formatRatePct(r)]);
@@ -58,6 +64,11 @@ export function decodeDesign(search) {
 	}
 	const d = clonePublished();
 	try {
+		if (params.has('p')) {
+			if (params.get('p') !== 'a') throw new Error();
+			d.reset = 'annual';
+			d.thresholds = annualDefaults();
+		}
 		for (let k = 2; k <= 4; k++) {
 			if (params.has(`t${k}`)) {
 				const raw = params.get(`t${k}`);

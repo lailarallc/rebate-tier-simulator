@@ -39,12 +39,14 @@ test('the JS published design is the one the oracle reads from vendored paramete
 	assert.deepEqual({ ...PUBLISHED, thresholds: [...PUBLISHED.thresholds], rates_ppm: [...PUBLISHED.rates_ppm], methods: [...PUBLISHED.methods] }, pub.design);
 });
 
-test(`every oracle design matches the Python oracle to the cent (${golden.designs.length} designs x 80 quarters)`, () => {
+test(`every oracle design matches the Python oracle to the cent (${golden.designs.length} designs, quarterly and annual)`, () => {
 	assert.ok(golden.designs.length >= 60);
+	assert.ok(golden.designs.filter((g) => g.design.reset === 'annual').length >= 20, 'annual designs present');
 	for (const g of golden.designs) {
 		const scored = scoreDesign(g.design, volumes);
 		for (const m of scored.members) {
-			assert.deepEqual(m.quarters.map((q) => q.payout), g.payouts[m.id], `${g.name} ${m.id}`);
+			const got = g.design.reset === 'annual' ? [m.year.payout] : m.quarters.map((q) => q.payout);
+			assert.deepEqual(got, g.payouts[m.id], `${g.name} ${m.id}`);
 		}
 	}
 });

@@ -110,3 +110,57 @@ test('invariant 5 (engine half): the same design produces byte-identical output'
 		assert.equal(JSON.stringify(verdict(d, volumes)), JSON.stringify(verdict(structuredClone(d), volumes)));
 	}
 });
+
+// U10: invariants 1 to 3 again with the annual reset, scored on the year (RULES section 8).
+function* annualDesigns(seedOffset) {
+	const r = rng(SEED + seedOffset);
+	let made = 0;
+	while (made < N) {
+		const d = made % 2 ? randomDesign(r) : nearPublished(r);
+		const a = { ...d, reset: 'annual', thresholds: d.thresholds.map((t) => t * 4) };
+		if (validateDesign(a).ok) {
+			made++;
+			yield [a, r];
+		}
+	}
+}
+const yearPayouts = (d) => scoreDesign(d, volumes).members.map((m) => m.year.payout);
+
+test(`annual reset, invariant 1: raising any rate never lowers total payout (${N} designs)`, () => {
+	for (const [d, r] of annualDesigns(11)) {
+		const up = structuredClone(d);
+		const which = int(r, 0, 3);
+		if (which === 3) up.growth_ppm = Math.min(BOUNDS.growth.max, d.growth_ppm + BOUNDS.growth.step);
+		else up.rates_ppm[which] = Math.min(which < 2 ? d.rates_ppm[which + 1] : BOUNDS.rate.max, d.rates_ppm[which] + BOUNDS.rate.step);
+		assert.ok(total(up) >= total(d), JSON.stringify(d));
+	}
+});
+
+test(`annual reset, invariant 2: with every tier retroactive, raising a threshold never raises total payout (${N} designs)`, () => {
+	for (const [d0, r] of annualDesigns(12)) {
+		const d = { ...d0, methods: ['retroactive', 'retroactive', 'retroactive'] };
+		const k = int(r, 0, 2);
+		const up = structuredClone(d);
+		const ceiling = k < 2 ? d.thresholds[k + 1] - BOUNDS.annualThreshold.step : BOUNDS.annualThreshold.max;
+		up.thresholds[k] = Math.min(ceiling, d.thresholds[k] + int(r, 1, 1200) * BOUNDS.annualThreshold.step);
+		assert.ok(validateDesign(up).ok);
+		assert.ok(total(up) <= total(d), JSON.stringify(d));
+	}
+});
+
+test(`annual reset, invariant 3: switching a tier to incremental never raises any member's payout (${N} designs)`, () => {
+	for (const [d] of annualDesigns(13)) {
+		for (let k = 0; k < 3; k++) {
+			if (d.methods[k] !== 'retroactive') continue;
+			const inc = structuredClone(d);
+			inc.methods[k] = 'incremental';
+			const before = yearPayouts(d);
+			yearPayouts(inc).forEach((p, i) => assert.ok(p <= before[i], JSON.stringify(d)));
+		}
+	}
+});
+
+test('annual reset leaves the quarterly default and parity untouched', () => {
+	assert.equal(PUBLISHED.reset, undefined);
+	assert.equal(total(structuredClone(PUBLISHED)), 39_650_876);
+});

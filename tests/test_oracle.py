@@ -124,6 +124,50 @@ class HandComputed(unittest.TestCase):
         self.assertEqual(oracle.pct_to_ppm("10"), 100_000)
 
 
+def member(mid, volume, baseline=None, enrolled=(True, True, True, True)):
+    return {"id": mid, "name": mid, "quarters": [
+        {"quarter": i + 1, "volume_cents": volume, "baseline_cents": baseline, "enrolled": enrolled[i]}
+        for i in range(4)]}
+
+
+class AnnualHandComputed(unittest.TestCase):
+    """RULES section 8, worked by hand. Published rates and methods; annual thresholds at 4x the
+    quarterly ones: $202,800 / $655,200 / $1,310,400."""
+
+    design = {**oracle.published_design(), "thresholds": [20_280_000, 65_520_000, 131_040_000], "reset": "annual"}
+    fixture = {"distributors": [
+        member("A", 6_000_000, baseline=5_000_000),   # $240,000 a year against a $200,000 baseline
+        member("B", 15_000_000),                       # $600,000 a year, no baseline
+        member("C", 35_000_000),                       # $1,400,000 a year
+        member("D", 35_000_000, enrolled=(True, True, False, True)),
+    ]}
+
+    def test_tier2_retroactive_plus_growth_on_the_year(self):
+        # 1.75% of $240,000 = $4,200.00 ; $240,000 >= 113% of $200,000 = $226,000, so 0.75% = $1,800.00
+        self.assertEqual(oracle.score(self.design, self.fixture)["A"], [420_000 + 180_000])
+
+    def test_no_growth_without_a_baseline_for_every_quarter(self):
+        # 1.75% of $600,000 = $10,500.00
+        self.assertEqual(oracle.score(self.design, self.fixture)["B"], [1_050_000])
+
+    def test_tier4_incremental_on_the_year(self):
+        # 3.25% of $1,310,400 = $42,588.00 ; 5.25% of $89,600 = $4,704.00
+        self.assertEqual(oracle.score(self.design, self.fixture)["C"], [4_258_800 + 470_400])
+
+    def test_not_enrolled_for_all_four_quarters_pays_nothing(self):
+        self.assertEqual(oracle.score(self.design, self.fixture)["D"], [0])
+
+    def test_annual_thresholds_reach_past_the_quarterly_maximum(self):
+        ok = {**self.design, "thresholds": [20_280_000, 65_520_000, 280_000_000]}
+        oracle.score(ok, self.fixture)
+        with self.assertRaises(ValueError):
+            oracle.score({**ok, "thresholds": [20_280_000, 65_520_000, 280_010_000]}, self.fixture)
+
+    def test_an_unknown_reset_is_rejected(self):
+        with self.assertRaises(ValueError):
+            oracle.score({**self.design, "reset": "monthly"}, self.fixture)
+
+
 class Constraints(unittest.TestCase):
     def test_rejects_thresholds_out_of_order(self):
         bad = {**oracle.published_design(), "thresholds": [16_380_000, 5_070_000, 32_760_000]}

@@ -7,7 +7,7 @@
 	import { scoreDesign, verdict } from '$lib/engine/payout.js';
 	import { applyChange } from '$lib/state/clamp.js';
 	import { createUrlWriter, decodeDesign } from '$lib/state/url.js';
-	import { PLACEHOLDERS, compactVerdict } from '$lib/copy.js';
+	import { INTRO, compactVerdict } from '$lib/copy.js';
 	import Verdict from '$lib/views/Verdict.svelte';
 	import DesignPanel from '$lib/views/DesignPanel.svelte';
 	import MemberTable from '$lib/views/MemberTable.svelte';
@@ -64,6 +64,8 @@
 		const next = applyChange(design, c);
 		design = next.design;
 		notes = { ...notes, [key]: next.note };
+		// Annual reset has no quarters to show.
+		if (design.reset === 'annual') scope = 'year';
 		copyStatus = '';
 		writer?.write(design);
 		if (commit) writer?.flush();
@@ -105,7 +107,7 @@
 <div class="page">
 	<header class="intro ll-column">
 		<h1 class="title">Threshold Math</h1>
-		<p class="intro-text">{PLACEHOLDERS.intro}</p>
+		<p class="intro-text">{INTRO}</p>
 	</header>
 
 	<div bind:this={verdictEl}>
