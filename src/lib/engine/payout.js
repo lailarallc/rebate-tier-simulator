@@ -99,9 +99,10 @@ export function scoreDesign(d, volumes) {
 	const annual = resetOf(d) === 'annual';
 	const members = volumes.distributors.map((m) => {
 		if (annual) {
-			const year = evaluate(yearOf(m), d);
+			const y = yearOf(m);
+			const year = evaluate(y, d);
 			total += year.payout;
-			return { id: m.id, name: m.name, quarters: null, year, enrolledAllYear: yearOf(m).enrolled, total: year.payout };
+			return { id: m.id, name: m.name, quarters: null, year, enrolledAllYear: y.enrolled, total: year.payout };
 		}
 		const quarters = m.quarters.map((q) => evaluate(q, d));
 		const memberTotal = quarters.reduce((s, q) => s + q.payout, 0);

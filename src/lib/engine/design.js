@@ -15,6 +15,9 @@ export const PUBLISHED = Object.freeze({
 	hurdle_pct: 113
 });
 
+/** A fresh, unfrozen deep copy of the published design, for state that the page mutates. */
+export const clonePublished = () => structuredClone(PUBLISHED);
+
 export const BOUNDS = Object.freeze({
 	threshold: { min: 10_000, max: 70_000_000, step: 10_000 },
 	annualThreshold: { min: 10_000, max: 280_000_000, step: 10_000 },

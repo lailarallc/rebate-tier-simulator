@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { BOUNDS, PUBLISHED, validateDesign } from '../src/lib/engine/design.js';
+import { BOUNDS, PUBLISHED, clonePublished, validateDesign } from '../src/lib/engine/design.js';
 import { scoreDesign, verdict } from '../src/lib/engine/payout.js';
 
 const volumes = JSON.parse(readFileSync(new URL('../src/lib/data/volumes.json', import.meta.url), 'utf8'));
@@ -99,8 +99,10 @@ test(`invariant 3: switching any tier from retroactive to incremental never rais
 });
 
 test('invariant 4: resetting to published rules after any design reproduces parity exactly', () => {
+	const before = JSON.stringify(PUBLISHED);
 	for (const [d] of designs(4)) total(d);
-	const reset = structuredClone(PUBLISHED);
+	assert.equal(JSON.stringify(PUBLISHED), before, 'scoring other designs left the published rules untouched');
+	const reset = clonePublished();
 	assert.equal(total(reset), 39_650_876);
 	assert.equal(verdict(reset, volumes).deltaCents, 0);
 });

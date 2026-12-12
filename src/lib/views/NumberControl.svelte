@@ -9,6 +9,12 @@
 	const frac = (v) => (v - min) / (max - min);
 	const fieldText = $derived(typed ?? toField(value));
 
+	// A typed-entry error describes text that is gone once the value changes by slider, stepper or reset.
+	$effect(() => {
+		value;
+		typeError = null;
+	});
+
 	function commitTyped() {
 		if (typed === null) return;
 		const units = fromField(typed);

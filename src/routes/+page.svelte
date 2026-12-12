@@ -3,10 +3,10 @@
 	// the engine on the bundled volumes.
 	import { onMount } from 'svelte';
 	import volumes from '$lib/data/volumes.json';
-	import { PUBLISHED } from '$lib/engine/design.js';
+	import { PUBLISHED, clonePublished } from '$lib/engine/design.js';
 	import { scoreDesign, verdict } from '$lib/engine/payout.js';
 	import { applyChange } from '$lib/state/clamp.js';
-	import { createUrlWriter, decodeDesign } from '$lib/state/url.js';
+	import { createUrlWriter, decodeDesign, encodeDesign } from '$lib/state/url.js';
 	import { INTRO, compactVerdict } from '$lib/copy.js';
 	import Verdict from '$lib/views/Verdict.svelte';
 	import DesignPanel from '$lib/views/DesignPanel.svelte';
@@ -14,15 +14,9 @@
 	import CliffMap from '$lib/views/CliffMap.svelte';
 	import Method from '$lib/views/Method.svelte';
 
-	const published = () => ({
-		...PUBLISHED,
-		thresholds: [...PUBLISHED.thresholds],
-		rates_ppm: [...PUBLISHED.rates_ppm],
-		methods: [...PUBLISHED.methods]
-	});
 	const parityCents = scoreDesign(PUBLISHED, volumes).total;
 
-	let design = $state.raw(published());
+	let design = $state.raw(clonePublished());
 	let reason = $state(null);
 	let notes = $state.raw({});
 	let scope = $state('year');
@@ -63,7 +57,8 @@
 		const key = c.field === 'threshold' || c.field === 'rate' ? `${c.field}${c.tier}` : c.field;
 		const next = applyChange(design, c);
 		design = next.design;
-		notes = { ...notes, [key]: next.note };
+		// A period switch changes every threshold's range, so earlier threshold notes no longer apply.
+		notes = c.field === 'reset' ? { reset: next.note } : { ...notes, [key]: next.note };
 		// Annual reset has no quarters to show.
 		if (design.reset === 'annual') scope = 'year';
 		copyStatus = '';
@@ -73,7 +68,7 @@
 	}
 
 	function reset() {
-		design = published();
+		design = clonePublished();
 		notes = {};
 		reason = null;
 		copyStatus = '';
@@ -85,7 +80,9 @@
 	async function copyLink() {
 		writer?.flush();
 		try {
-			await navigator.clipboard.writeText(location.href);
+			// Built from the design, not location.href: a throttled address-bar write can lag the screen.
+			const query = encodeDesign(design);
+			await navigator.clipboard.writeText(`${location.origin}${location.pathname}${query ? `?${query}` : ''}`);
 			copyStatus = 'Link copied.';
 		} catch {
 			// Clipboard refused (permissions or an insecure context): the address bar holds the same link.

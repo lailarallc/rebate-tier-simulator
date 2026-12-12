@@ -169,3 +169,19 @@ This preserves the history of why something is the way it is.
   the source list. Galewick is introduced as invented in the intro and in "What it cannot tell
   you", both above the section.
 
+### 2026-12-12 — D19. Whole-repo code review before going public (ce-code-review).
+- **Scope:** everything since the plan commit a187207. Reviewers: correctness, adversarial,
+  security, testing, maintainability, project-standards, Python, agent-native. Security found
+  nothing exploitable; no P0 or P1 from any reviewer.
+- **Fixed:** Copy link now builds the link from the design on screen, and the URL writer keeps a
+  design that a throttled replaceState refused and retries it (before, the address bar and the
+  copied link could lag the screen after rapid key repeats). Threshold notes clear on a reset-period
+  switch. A typed-entry error clears when the value changes another way. One clonePublished helper
+  replaces two hand copies; yearOf runs once per distributor. Tests added for the writer's timer
+  and retry paths; invariant 4 now asserts the published rules are untouched.
+- **Left for later (recorded, not blocking):** CLAUDE.md stack and entry-point lines are still the
+  scaffold placeholders and the voice line is unfilled (owner edits that file); tests sit flat in
+  tests/ rather than mirroring src/; verdict() quarterly counts have no hand-worked fixture; more
+  clamp-branch cases; the oracle rebuild test overwrites tracked files; oracle.py loads data at
+  import; scope, quarter and sort are view state not kept in the URL.
+
