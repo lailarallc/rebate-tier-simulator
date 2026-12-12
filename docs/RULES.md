@@ -104,6 +104,43 @@ at least 44px.
 - Eligibility: enrolled for all four quarters.
 - The page states that annual mode has no published figure to check against.
 
+## 9. Layout and verdict states (added by amendment 1, before any view code)
+
+**View order, one scroll:** header (frame) / intro / view 1 verdict / jump links to views 3, 4, 5 /
+view 2 design panel / view 3 member table / view 4 cliff map / view 5 method and limits / footer.
+
+- At 960px and wider: views 2 and 3-4 sit side by side. The design panel is the left column
+  (360px), sticky, scrolling on its own if taller than the window. Views 3 and 4 fill the right
+  column. View 5 spans both.
+- Below 960px: one column in the order above.
+- **Sticky verdict bar:** once the full verdict has scrolled out of view, a one-line verdict
+  (payout, signed change, within-reach count, Tier 4 count) sticks to the top of the window. At
+  375x812 it is at most 56px tall (two lines). It is hidden while the full verdict is on screen.
+- Tables stack into labelled blocks at 640px and below. Nothing scrolls sideways at 375 or 1440.
+
+**Verdict figures:** total payout for 2025; change against the published rules, signed; within
+reach (section 4) as "N of 20 distributors"; Tier 4 reached (section 5) as "N of 20
+distributors"; the method of each tier in words. The verdict sentence is the owner's
+(`[MAX: verdict sentence]` until supplied).
+
+**Verdict states**, each with its own wording in `src/lib/copy.js`, pre-registered in
+`tests/copy.test.mjs`:
+
+| State | When | Change line |
+|---|---|---|
+| published | change is 0 | "Same as the published rules" |
+| pays more | change > 0 | "+$X more than the published rules" |
+| pays less | change < 0 | "$X less than the published rules" |
+| zero within reach | count 0 | "No distributor is within reach of a threshold" |
+| zero at Tier 4 | count 0 | "No distributor reaches Tier 4" |
+
+A design that differs from the published one in any control but pays the same total still shows
+"Same as the published rules" for the change, and the method line shows what differs.
+
+Money formats: verdict and table show dollars and cents ("$396,508.76"); the chart axis is
+compact ("$350K"). Negative amounts use a hyphen-minus, never a dash character.
+
 ## Amendments
 
-(none)
+1. 2026-12-12: added section 9 (layout and verdict states), which U7 requires before any view
+   code. No earlier section changed.
