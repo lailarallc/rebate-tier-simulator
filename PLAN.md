@@ -36,12 +36,12 @@ Readiness gate (U1-U5) closes before any view code.
 - [x] U3. Python oracle and `src/lib/data/volumes.json`
 - [x] U4. JS engine: hand vectors, parity to the cent, invariants, mutation check
 - [x] U5. URL state codec (readiness gate closes)
-- [ ] U6. SvelteKit shell, static guards, CI (verify and build only; no deploy until named)
-- [ ] U7. Verdict and design panel (views 1, 2)
-- [ ] U8. Member table (view 3)
-- [ ] U9. Cliff map (view 4) and latency measurement
+- [x] U6. SvelteKit shell, static guards, CI (verify and build only; no deploy until named)
+- [x] U7. Verdict and design panel (views 1, 2)
+- [x] U8. Member table (view 3)
+- [x] U9. Cliff map (view 4) and latency measurement
 - [ ] U10. Reset period toggle (only if the owner keeps it)
-- [ ] U11. Method and limits (view 5) and design gate
+- [ ] U11. Method and limits (view 5) and design gate (view 5 built, gate run; real-phone reading open)
 
 ## Out of scope for this arc
 
@@ -52,7 +52,7 @@ Readiness gate (U1-U5) closes before any view code.
 
 ## Definition of done for this arc
 
-- [ ] `docs/gates.md` readiness section: parity per distributor-quarter and total, invariants,
+- [x] `docs/gates.md` readiness section: parity per distributor-quarter and total, invariants,
       mutation check, all green in CI
 - [ ] `docs/gates.md` design section: cold read, 375px thumb use, no sideways scroll at 375 and
       1440, drag under 100ms at 4x throttle plus one real-phone reading, guardrail, honest both ways
