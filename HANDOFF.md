@@ -45,3 +45,23 @@ work.
 **Next:** [First task from PLAN.md]
 
 ---
+
+## 2026-12-12 — Readiness gate (U1-U5) passed locally
+
+**Owner answers recorded:** name Tier Math (screen first; fallback Threshold Math), U10 kept and
+last, practitioner note stays a placeholder, plan size accepted, D1-D11 approved. Owner said
+"local commit only": nothing pushed since. Local main fast-forwarded to plan/initial (a187207);
+origin/main still at the scaffold b646bd1.
+
+**Did:** Name screen (`docs/name-screen.md`): Tier Math SCREENS BADLY (tiermath.com is a live
+pricing-tier SaaS directory); Threshold Math clear. Owner has not ruled. U1 anchors and vendor
+trees; U2 RULES.md frozen before any data or engine; U3 Python oracle and volumes.json; U4 JS
+engine, parity, invariants, mutation check; U5 URL codec. Evidence: `docs/gates.md`.
+
+**State:** branch build/readiness in worktree rebate-tier-simulator-plan, all local. 73 node and
+24 Python tests pass. No CI yet (U6), so "green in CI" is open.
+
+**Learned:** importing vendored Python writes `__pycache__` into vendor/ and breaks the manifest
+check; scripts set `sys.dont_write_bytecode = True`.
+
+**Next:** owner rules on the name; owner says whether to push main and build/readiness. Then U6.

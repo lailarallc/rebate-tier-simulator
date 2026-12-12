@@ -29,13 +29,13 @@ of a cliff?
 
 Readiness gate (U1-U5) closes before any view code.
 
-- [ ] U1. Pin `docs/ANCHORS.md` with sources; vendor rebate-payout-validator @ 557ac5c and Reserve
+- [x] U1. Pin `docs/ANCHORS.md` with sources; vendor rebate-payout-validator @ 557ac5c and Reserve
       Math `build/earned.json` @ 751073d, hash-checked (plan step one)
-- [ ] U2. Freeze `docs/RULES.md` (method definition, constraints, within reach = 90% of a
+- [x] U2. Freeze `docs/RULES.md` (method definition, constraints, within reach = 90% of a
       threshold, invariants, controls, layout, conditional annual section)
-- [ ] U3. Python oracle and `src/lib/data/volumes.json`
-- [ ] U4. JS engine: hand vectors, parity to the cent, invariants, mutation check
-- [ ] U5. URL state codec (readiness gate closes)
+- [x] U3. Python oracle and `src/lib/data/volumes.json`
+- [x] U4. JS engine: hand vectors, parity to the cent, invariants, mutation check
+- [x] U5. URL state codec (readiness gate closes)
 - [ ] U6. SvelteKit shell, static guards, CI (verify and build only; no deploy until named)
 - [ ] U7. Verdict and design panel (views 1, 2)
 - [ ] U8. Member table (view 3)
