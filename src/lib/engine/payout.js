@@ -39,6 +39,22 @@ export function growthPays(v, baseline, d) {
 /** Within reach of threshold T: v >= 90% of T and v < T (RULES section 4). */
 export const withinReach = (v, t) => v * 10 >= t * 9 && v < t;
 
+/** The threshold v is within reach of, if any. Ranges cannot overlap: T_{k+1} > T_k > v. */
+function reachOf(v, d) {
+	for (let k = 2; k <= 4; k++) {
+		const t = d.thresholds[k - 2];
+		if (withinReach(v, t)) return { tier: k, threshold: t, shortfall: t - v };
+	}
+	return null;
+}
+
+/** What crossing tier k's threshold adds: P_k(T_k) minus what the tier below pays one cent short. */
+export function jumpAt(k, d) {
+	assertValid(d);
+	const t = d.thresholds[k - 2];
+	return rulePays(k, t, d) - rulePays(k - 1, t - 1, d);
+}
+
 function assertValid(d) {
 	const check = validateDesign(d);
 	if (!check.ok) throw new Error(`invalid design: ${check.reason}`);
@@ -53,10 +69,10 @@ export function quarterResult(q, d) {
 function evaluate(q, d) {
 	const v = q.volume_cents;
 	const tier = tierOf(v, d);
-	if (!q.enrolled) return { quarter: q.quarter, volume: v, tier, payout: 0, nearCliff: false };
+	if (!q.enrolled) return { quarter: q.quarter, volume: v, tier, payout: 0, nearCliff: false, reach: null };
 	const payout = rulePays(tier, v, d) + growthPays(v, q.baseline_cents, d);
-	const nearCliff = d.thresholds.some((t) => withinReach(v, t));
-	return { quarter: q.quarter, volume: v, tier, payout, nearCliff };
+	const reach = reachOf(v, d);
+	return { quarter: q.quarter, volume: v, tier, payout, nearCliff: reach !== null, reach };
 }
 
 /** Every distributor under a design: per-quarter results and a full-year total. */
@@ -72,10 +88,18 @@ export function scoreDesign(d, volumes) {
 	return { members, total };
 }
 
+// The published design never changes, so its score is kept per volumes object; a drag rescoring
+// only the current design halves the arithmetic.
+const publishedScores = new WeakMap();
+function publishedScore(volumes) {
+	if (!publishedScores.has(volumes)) publishedScores.set(volumes, scoreDesign(PUBLISHED, volumes));
+	return publishedScores.get(volumes);
+}
+
 /** The verdict line's figures: payout, near-cliff and top-tier counts, delta against published. */
 export function verdict(d, volumes) {
 	const current = scoreDesign(d, volumes);
-	const published = scoreDesign(PUBLISHED, volumes);
+	const published = publishedScore(volumes);
 	const enrolledQuarters = (m, src) =>
 		m.quarters.filter((_, i) => volumes.distributors[src].quarters[i].enrolled);
 	let nearCliffDistributors = 0;

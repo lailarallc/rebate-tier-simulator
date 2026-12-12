@@ -69,3 +69,23 @@ test('an invalid design is never computed', () => {
 	const q = { quarter: 1, volume_cents: 40_000_000, baseline_cents: null, enrolled: true };
 	assert.throws(() => quarterResult(q, { ...PUBLISHED, rates_ppm: [32_500, 17_500, 52_500] }), /invalid design/);
 });
+
+// Added for the views (U7, U9). Hand-worked from RULES section 1 before the functions existed.
+import { jumpAt } from '../src/lib/engine/payout.js';
+
+test('jump at each published threshold: retroactive tiers jump, incremental Tier 4 moves a cent', () => {
+	// T2: 1.75% x 50,700 = 887.25 against 0 one cent below
+	assert.equal(jumpAt(2, PUBLISHED), 88_725);
+	// T3: 3.25% x 163,800 = 5,323.50 against floor(16,379,999 x 1.75%) = 2,866.49
+	assert.equal(jumpAt(3, PUBLISHED), 532_350 - 286_649);
+	// T4: P3(32,760,000) = 1,064,700 against floor(32,759,999 x 3.25%) = 1,064,699
+	assert.equal(jumpAt(4, PUBLISHED), 1);
+});
+
+test('reach names the threshold a quarter is within reach of, and the shortfall', () => {
+	const q = (v) => ({ quarter: 1, volume_cents: v, baseline_cents: null, enrolled: true });
+	assert.deepEqual(quarterResult(q(4_563_000), PUBLISHED).reach, { tier: 2, threshold: 5_070_000, shortfall: 507_000 });
+	assert.deepEqual(quarterResult(q(32_759_999), PUBLISHED).reach, { tier: 4, threshold: 32_760_000, shortfall: 1 });
+	assert.equal(quarterResult(q(4_562_999), PUBLISHED).reach, null);
+	assert.equal(quarterResult(q(5_070_000), PUBLISHED).reach, null);
+});
