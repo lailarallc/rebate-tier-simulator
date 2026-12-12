@@ -76,3 +76,17 @@ the CI artifact `design-gate`.
 
 Owner placeholders still on the page: `[MAX: intro]`, `[MAX: verdict sentence]`,
 `[MAX: practitioner note]`. `npm run test:launch` fails until they and noindex are gone.
+
+## Launch check: PASS, 2026-12-12
+
+Live at **https://thresholdmath.lailarallc.com** (main @ 9baccdb, run attached the domain and
+created the CNAME). Checked live: HTTP 200, no `X-Robots-Tag`, no robots meta, canonical on the
+domain, no `[MAX:` text, $396,508.76 on load, controls recalculate and write the URL, no sideways
+scroll at 375 or 1440. CI drag at 4x throttle: worst 34ms.
+
+**Finding for the owner (zone-wide, not this repo):** the lailarallc.com zone injects Cloudflare's
+bot-detection inline script (`__CF$cv$params`) into proxied pages. The page CSP blocks it, so the
+console shows one CSP error on the custom domain (not on thresholdmath.pages.dev). UTM Check shows
+the same. Visitors are unaffected. Clearing it means turning off the zone's JavaScript detections
+or loosening every fleet CSP; left as is.
+
