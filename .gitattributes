@@ -1,0 +1,2 @@
+src/lib/data/*.json -text
+tests/golden/*.json -text
