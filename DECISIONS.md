@@ -78,6 +78,11 @@ real-phone reading in gates.md.
 ### 2026-12-12 — D11. No deploy job until the tool name is settled.
 - **Why:** Cloudflare Pages project names cannot be renamed; name is owner-class.
 
+### 2026-12-12 — D12. Name is Threshold Math (owner ruling); D11 lifted.
+- **Ruling:** Tier Math failed the name screen; owner chose Threshold Math, domain
+  thresholdmath.lailarallc.com. Repo name unchanged. See `docs/name-screen.md`.
+- **Effect:** deploy job allowed. Owner asked for a noindex preview with the domain unattached.
+
 ---
 
 ## Data & Schema

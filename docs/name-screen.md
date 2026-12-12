@@ -48,6 +48,8 @@ owner-class).
 - Not checked: state marks, common-law use beyond web search, app stores, foreign registers,
   business-entity registries. Domain availability not confirmed with a registrar.
 
-## Owner ruling
+## Owner ruling (2026-12-12)
 
-Pending.
+- **Tier Math: FAILED the screen** (finding 1, tiermath.com, HIGH). Not used anywhere.
+- **Tool name: Threshold Math.** Domain `thresholdmath.lailarallc.com`.
+- Repo name stays `rebate-tier-simulator` (permanent; not the tool name).
