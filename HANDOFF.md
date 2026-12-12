@@ -92,3 +92,8 @@ Suites: node 124, Python OK, browser 16.
 
 **Open:** practitioner note; real-phone reading; launch (domain job, remove noindex,
 `npm run test:launch`).
+
+## 2026-12-12 — Design gate closed
+
+Owner's real-phone reading passed ("it works"; model not recorded). Design gate PASS on every
+item. **Open:** practitioner note; launch (domain job, remove noindex, `npm run test:launch`).
