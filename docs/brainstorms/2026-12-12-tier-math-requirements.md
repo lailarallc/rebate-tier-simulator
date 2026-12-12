@@ -57,8 +57,10 @@ agent inferences that downstream review must scrutinize.*
   A single toggle could not represent the published design.
 - "Member" means distributor. Counts on the verdict are stated over distributor-quarters where the
   rule is quarterly, and the copy says which.
-- Rates are not forced to rise with tier. A design where a higher tier pays less is allowed and
-  shown as the bad design it is (honest both ways). Thresholds must stay strictly ascending.
+- Thresholds must stay strictly ascending and rates non-decreasing by tier. (Revised at planning:
+  with a descending rate, switching a tier to incremental can raise a payout, which breaks the
+  brief's frozen invariant.) Honest-both-ways is carried by designs that cost more, reach fewer,
+  or leave more members under a cliff, not by incoherent rate orders.
 - The page is styled with the house design system and stack used by Reserve Math; it is a sibling,
   not a new visual identity.
 
