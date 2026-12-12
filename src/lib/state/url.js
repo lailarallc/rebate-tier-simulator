@@ -7,7 +7,7 @@
 // design is the empty query. Unknown keys (e.g. utm_*) are ignored.
 // Annual reset (U10) adds p=a; its thresholds are then compared with the annual defaults, four
 // times the published quarterly ones, so the annual default is ?v=1&p=a.
-import { PUBLISHED, formatRatePct, parseRatePct, validateDesign } from '../engine/design.js';
+import { PUBLISHED, clonePublished, formatRatePct, parseRatePct, validateDesign } from '../engine/design.js';
 
 export const VERSION = '1';
 const DESIGN_KEYS = ['p', 't2', 't3', 't4', 'r2', 'r3', 'r4', 'm', 'g', 'h'];
@@ -15,12 +15,6 @@ const annualDefaults = () => PUBLISHED.thresholds.map((t) => t * 4);
 const METHOD_LETTER = { retroactive: 'r', incremental: 'i' };
 const LETTER_METHOD = { r: 'retroactive', i: 'incremental' };
 
-const clonePublished = () => structuredClone({
-	...PUBLISHED,
-	thresholds: [...PUBLISHED.thresholds],
-	rates_ppm: [...PUBLISHED.rates_ppm],
-	methods: [...PUBLISHED.methods]
-});
 
 /** Design -> query string without the leading '?'. Published design -> ''. Deterministic order. */
 export function encodeDesign(d) {
@@ -108,14 +102,18 @@ export function createUrlWriter({ history, location, delayMs = 250, setTimer = s
 	const commit = () => {
 		timer = null;
 		if (pending === null) return;
-		const query = encodeDesign(pending);
+		const design = pending;
+		const query = encodeDesign(design);
 		pending = null;
 		const url = `${location.pathname}${query ? `?${query}` : ''}${location.hash}`;
 		try {
 			history.replaceState(history.state, '', url);
 		} catch (err) {
-			// A throttled write leaves the previous URL in place; the next write retries.
+			// A throttled write leaves the previous URL in place. Keep the design and retry after the delay,
+			// unless a newer write has arrived meanwhile.
 			console.warn('URL not updated', err);
+			if (pending === null) pending = design;
+			if (timer === null) timer = setTimer(commit, delayMs);
 		}
 	};
 	return {

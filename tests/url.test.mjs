@@ -109,6 +109,44 @@ test('a throttled replaceState does not throw out of the writer', () => {
 	}
 });
 
+test('a design lost to a throttled replaceState is written once the browser accepts writes again', () => {
+	const b = fakeBrowser();
+	let refuse = true;
+	b.history.replaceState = (_s, _t, url) => {
+		if (refuse) throw new Error('SecurityError: too many calls');
+		b.calls.push(url);
+	};
+	const w = createUrlWriter(b);
+	const warn = console.warn;
+	console.warn = () => {};
+	try {
+		const d = { ...pub(), hurdle_pct: 101 };
+		w.write(d);
+		w.flush();
+		assert.equal(b.calls.length, 0);
+		assert.equal(b.timers.length, 2, 'the failed write re-arms the timer');
+		refuse = false;
+		b.timers[1]();
+		assert.deepEqual(b.calls, ['/?v=1&h=101']);
+	} finally {
+		console.warn = warn;
+	}
+});
+
+test('the timer path writes the pending design, and a later write arms a new timer', () => {
+	const b = fakeBrowser();
+	const w = createUrlWriter(b);
+	w.write({ ...pub(), hurdle_pct: 101 });
+	b.timers[0]();
+	assert.deepEqual(b.calls, ['/?v=1&h=101']);
+	w.write({ ...pub(), hurdle_pct: 102 });
+	assert.equal(b.timers.length, 2, 'the timer was released after it fired');
+	b.timers[1]();
+	assert.deepEqual(b.calls, ['/?v=1&h=101', '/?v=1&h=102']);
+	w.flush();
+	assert.equal(b.calls.length, 2, 'flush with nothing pending writes nothing');
+});
+
 test('resetting writes the bare path', () => {
 	const b = fakeBrowser();
 	const w = createUrlWriter(b);
