@@ -51,7 +51,7 @@ restored. All five turned the suite red.
 The last two are each caught by one hand vector only. Adequate for the gate; U9 (cliff map) adds
 coverage on within reach.
 
-## Design gate: PASS on every item but one, 2026-12-12
+## Design gate: PASS, 2026-12-12
 
 Preview: **https://thresholdmath.pages.dev** (Pages project `thresholdmath`, deployed from main @
 282e5f6 by run 49029586729). noindex in the page and the `X-Robots-Tag` header, checked live. No
@@ -67,7 +67,7 @@ the CI artifact `design-gate`.
 | R20 no sideways scroll at 375 and 1440 | **pass** | Document and every element; also on the live preview |
 | R20 tables stack at 640 | **pass** | Labelled blocks; sort still works |
 | R21 drag under 100ms at 4x CPU throttle | **pass** | 40 scripted updates across Tier 2 at 375x812. Local worst of last three runs: 72, 51, 51ms. CI: worst 34ms, no long task. |
-| R21 one real-phone reading | **open** | Needs a person with a phone: open the preview, drag Tier 2, note the model and whether the verdict keeps up. |
+| R21 one real-phone reading | **pass** | Owner on a real phone, 2026-12-12, preview at 3744c69 (`?v=1&p=a`): "it works". Phone model not recorded. |
 | R22 guardrail | **pass** | Galewick and distributors invented; no real HVAC brand or distributor named in source |
 | R11 honest both ways | **pass** | View 5 states what the published rules get right (Tier 4 incremental: crossing $327,600 adds $0.01) and what they cost ($887.25 at $50,700; $2,457.01 at $163,800), from the engine |
 | Accessibility | **pass** | Chromium accessibility tree: every focusable element named; chart titled; one h1. axe not added (new dependency). |
