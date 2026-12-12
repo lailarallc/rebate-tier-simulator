@@ -103,3 +103,6 @@ item. **Open:** practitioner note; launch (domain job, remove noindex, `npm run 
 "What the sources say" replaces the practitioner placeholder (D17). noindex removed, canonical
 and domain job added; launch guard in CI. Live: https://thresholdmath.lailarallc.com.
 **Open:** repo visibility (private; owner's call). Nothing else in PLAN.md.
+Launch check passed (docs/gates.md). Zone-wide finding: Cloudflare bot-detection script blocked
+by the CSP on the custom domain, same on UTM Check; owner's call.
+

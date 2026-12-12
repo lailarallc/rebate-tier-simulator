@@ -56,7 +56,7 @@ Readiness gate (U1-U5) closes before any view code.
       mutation check, all green in CI
 - [ ] `docs/gates.md` design section: cold read, 375px thumb use, no sideways scroll at 375 and
       1440, drag under 100ms at 4x throttle plus one real-phone reading, guardrail, honest both ways
-- [ ] Owner questions answered or recorded as open (name, reset toggle, practitioner note)
+- [x] Owner questions answered or recorded as open (name, reset toggle, practitioner note)
 
 ---
 
