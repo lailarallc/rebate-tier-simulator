@@ -1,5 +1,5 @@
 // Greps over the app's own source (src/lib, src/routes, src/app.html, static/_headers): no egress,
-// no storage, copy rules (R12), noindex until launch, the house footer.
+// no storage, copy rules (R12), launched indexable with a canonical, the house footer.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -48,17 +48,16 @@ test('the failed name "Tier Math" appears nowhere a visitor can read', () => {
 test('page title is "Threshold Math | Lailara LLC"', () => {
 	assert.match(src['src/app.html'], /<title>Threshold Math \| Lailara LLC<\/title>/);
 });
-test('pre-launch: robots noindex meta in the shell and X-Robots-Tag noindex header', () => {
-	assert.match(src['src/app.html'], /<meta name="robots" content="noindex, nofollow"/);
+test('launched: indexable, canonical on the custom domain, no noindex in the shell or the headers', () => {
+	assert.doesNotMatch(src['src/app.html'], /noindex/);
+	assert.match(src['src/app.html'], /<link rel="canonical" href="https:\/\/thresholdmath\.lailarallc\.com\/" \/>/);
 	const headers = fs.readFileSync(path.join(repo, 'static/_headers'), 'utf8');
-	assert.match(headers, /X-Robots-Tag: noindex, nofollow/);
+	assert.doesNotMatch(headers, /noindex/);
 	assert.doesNotMatch(headers, /^\s*Content-Security-Policy:.*(default-src|script-src)/m, 'would block the hashed boot script');
 });
 test('footer first line is the house line, verbatim', () => {
 	assert.match(src['src/routes/+layout.svelte'], /Built by <a href="https:\/\/lailarallc\.com"[^>]*>Lailara LLC<\/a>: data hygiene and process hygiene\./);
 });
-test('the practitioner placeholder stays until the owner supplies the words; the other two are filled', () => {
-	const all = Object.values(src).join('\n');
-	assert.ok(all.includes('[MAX: practitioner note]'));
-	for (const p of ['[MAX: intro]', '[MAX: verdict sentence]']) assert.ok(!all.includes(p), p);
+test('no [MAX: ...] placeholder is left in any source file', () => {
+	assert.doesNotMatch(Object.values(src).join('\n'), /\[MAX:/);
 });

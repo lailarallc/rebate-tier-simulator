@@ -87,10 +87,11 @@ async function setRange(page, id, value, commit = true) {
 	);
 }
 
-test('pre-launch: robots noindex meta and X-Robots-Tag header on the served build', async () => {
+test('launched: no noindex header or meta; canonical on the custom domain', async () => {
 	const { context, page, response } = await open();
-	assert.match(response.headers()['x-robots-tag'] ?? '', /noindex/);
-	assert.equal(await page.getAttribute('meta[name="robots"]', 'content'), 'noindex, nofollow');
+	assert.equal(response.headers()['x-robots-tag'], undefined);
+	assert.equal(await page.$('meta[name="robots"]'), null);
+	assert.equal(await page.getAttribute('link[rel="canonical"]', 'href'), 'https://thresholdmath.lailarallc.com/');
 	await context.close();
 });
 
@@ -289,12 +290,13 @@ test('performance: a scripted drag across Tier 2 updates every view under 100ms 
 	await context.close();
 });
 
-test('owner copy renders verbatim; only the practitioner placeholder remains', async () => {
+test('owner copy renders verbatim; no placeholder remains', async () => {
 	const { context, page } = await open();
 	const text = await page.textContent('main');
 	assert.ok(text.includes(INTRO), 'intro');
 	assert.ok(text.includes(VERDICT_SENTENCE), 'verdict sentence');
-	assert.deepEqual(text.match(/\[MAX:[^\]]*\]/g), ['[MAX: practitioner note]']);
+	assert.equal(text.match(/\[MAX:[^\]]*\]/g), null);
+	assert.match(text, /What the sources say/);
 	await context.close();
 });
 

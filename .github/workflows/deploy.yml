@@ -1,8 +1,8 @@
 name: Deploy
 
 # Threshold Math. Cloudflare Pages project `thresholdmath` (DECISIONS D12, D13).
-# PRE-LAUNCH: the page and its headers carry noindex, and no custom domain is attached. Launch adds
-# the domain job (thresholdmath.lailarallc.com) and removes noindex; tests/launch guards both.
+# Launched 2026-12-12 at thresholdmath.lailarallc.com: indexable, domain attached by the domain job.
+# tests/launch fails the build if noindex or an owner placeholder ever comes back.
 # Cloudflare Git integration stays OFF; this main-only workflow is the only deploy path.
 on:
   push:
@@ -54,6 +54,8 @@ jobs:
         run: npm run build
       - name: Install headless Chromium for the browser test (test-only, not shipped)
         run: npx playwright-core install --with-deps chromium
+      - name: Launch guard (no noindex, no owner placeholder in the built site)
+        run: npm run test:launch
       - name: Design gate on the built page
         run: npm run test:browser
       - name: Upload the design-gate screenshots and timings
@@ -71,7 +73,7 @@ jobs:
   # Project name set explicitly so the repo name never appears on the *.pages.dev URL. Deploys only
   # from main, never from a PR. secrets: inherit passes the org-level CLOUDFLARE_* secrets.
   deploy:
-    name: Deploy (noindex preview, no custom domain)
+    name: Deploy
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [build]
     uses: lailarallc/reusable-workflows/.github/workflows/pages-deploy.yml@v1
@@ -79,3 +81,42 @@ jobs:
       project_name: thresholdmath
       artifact_name: site
     secrets: inherit
+
+  # Idempotent custom-domain attach via the Cloudflare REST API (fleet pattern, as UTM Check):
+  # `wrangler pages domain` does not exist, and the CNAME is not auto-created. Non-fatal: if the
+  # org token lacks Pages-domain or DNS scope, the site is still live on thresholdmath.pages.dev.
+  domain:
+    name: Attach thresholdmath.lailarallc.com
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - name: Attach domain and CNAME if missing
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DOMAIN: thresholdmath.lailarallc.com
+          PROJECT: thresholdmath
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" "$@"; }
+          base="https://api.cloudflare.com/client/v4"
+          if api "$base/accounts/$CF_ACCOUNT_ID/pages/projects/$PROJECT/domains" | grep -Eq "\"name\": *\"$DOMAIN\""; then
+            echo "domain already attached"
+          else
+            resp=$(api -X POST "$base/accounts/$CF_ACCOUNT_ID/pages/projects/$PROJECT/domains" --data "{\"name\":\"$DOMAIN\"}")
+            if printf '%s' "$resp" | grep -Eq '"success": *true|8000018'; then echo "domain attached"; else
+              # print only the API's error codes and messages (never the token)
+              printf '%s' "$resp" | python3 -c 'import sys,json; d=json.load(sys.stdin); print("::warning::could not attach domain:", [(e.get("code"), e.get("message")) for e in d.get("errors", [])])'
+              exit 1
+            fi
+          fi
+          zone=$(api "$base/zones?name=lailarallc.com" | python3 -c 'import sys,json; r=json.load(sys.stdin)["result"]; print(r[0]["id"] if r else "")')
+          [ -n "$zone" ] || { echo "::warning::zone not visible to token"; exit 1; }
+          if api "$base/zones/$zone/dns_records?name=$DOMAIN" | grep -Eq "\"name\": *\"$DOMAIN\""; then
+            echo "dns record exists"
+          else
+            api -X POST "$base/zones/$zone/dns_records" \
+              --data "{\"type\":\"CNAME\",\"name\":\"thresholdmath\",\"content\":\"$PROJECT.pages.dev\",\"proxied\":true}" \
+              | grep -Eq '"success": *true' && echo "cname created" || { echo "::warning::could not create CNAME"; exit 1; }
+          fi

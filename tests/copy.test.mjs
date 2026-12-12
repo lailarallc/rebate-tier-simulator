@@ -65,8 +65,8 @@ test('clamp notes', () => {
 	assert.equal(copy.notes.typeWhole, 'Type a whole percent, such as 113.');
 });
 
-test('the one owner placeholder left is exact', () => {
-	assert.deepEqual(copy.PLACEHOLDERS, { practitioner: '[MAX: practitioner note]' });
+test('no owner placeholder is left (practitioner note retitled "What the sources say", 2026-12-12)', () => {
+	assert.equal(copy.PLACEHOLDERS, undefined);
 });
 
 test('owner copy, verbatim (2026-12-12)', () => {
