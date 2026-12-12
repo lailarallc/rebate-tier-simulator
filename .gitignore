@@ -9,3 +9,7 @@ credentials.*
 .DS_Store
 Thumbs.db
 .claude-project-url
+node_modules/
+.svelte-kit/
+build/
+test-results/

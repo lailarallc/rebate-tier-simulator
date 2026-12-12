@@ -1,0 +1,607 @@
+{
+ "distributors": [
+  {
+   "id": "D001",
+   "name": "Braylcrest Equipment Supply",
+   "quarters": [
+    {
+     "baseline_cents": 12582060,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 11582037
+    },
+    {
+     "baseline_cents": 14559089,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 13200308
+    },
+    {
+     "baseline_cents": 13829676,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 12564587
+    },
+    {
+     "baseline_cents": 10250806,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 9101210
+    }
+   ]
+  },
+  {
+   "id": "D002",
+   "name": "Fenwmont Supply Co.",
+   "quarters": [
+    {
+     "baseline_cents": 6348462,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 7514581
+    },
+    {
+     "baseline_cents": 7712624,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 9361100
+    },
+    {
+     "baseline_cents": 7486232,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 9097077
+    },
+    {
+     "baseline_cents": 4910523,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 5934379
+    }
+   ]
+  },
+  {
+   "id": "D003",
+   "name": "Ilskdale Equipment Supply",
+   "quarters": [
+    {
+     "baseline_cents": 18726071,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 18512218
+    },
+    {
+     "baseline_cents": 22072899,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 22926879
+    },
+    {
+     "baseline_cents": 28728156,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 26989136
+    },
+    {
+     "baseline_cents": 24029728,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 24383287
+    }
+   ]
+  },
+  {
+   "id": "D004",
+   "name": "Dornstead HVAC Supply",
+   "quarters": [
+    {
+     "baseline_cents": 11282382,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 10650665
+    },
+    {
+     "baseline_cents": 13120538,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 12621150
+    },
+    {
+     "baseline_cents": 16479547,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 16622143
+    },
+    {
+     "baseline_cents": 10579064,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 10573844
+    }
+   ]
+  },
+  {
+   "id": "D005",
+   "name": "Sorvmont HVAC Supply",
+   "quarters": [
+    {
+     "baseline_cents": 22774633,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 22856798
+    },
+    {
+     "baseline_cents": 43473415,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 44137719
+    },
+    {
+     "baseline_cents": 35017612,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 35720857
+    },
+    {
+     "baseline_cents": 39472914,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 41023221
+    }
+   ]
+  },
+  {
+   "id": "D006",
+   "name": "Braylridge Distribution",
+   "quarters": [
+    {
+     "baseline_cents": 8232134,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 8440386
+    },
+    {
+     "baseline_cents": 20708630,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 19251610
+    },
+    {
+     "baseline_cents": 17768252,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 18555316
+    },
+    {
+     "baseline_cents": 13825041,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 13824844
+    }
+   ]
+  },
+  {
+   "id": "D007",
+   "name": "Tarvworth Supply Co.",
+   "quarters": [
+    {
+     "baseline_cents": 17781282,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 20275749
+    },
+    {
+     "baseline_cents": 26175068,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 27499133
+    },
+    {
+     "baseline_cents": 27709493,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 31326806
+    },
+    {
+     "baseline_cents": 22993952,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 26557000
+    }
+   ]
+  },
+  {
+   "id": "D008",
+   "name": "Holvstead Equipment Supply",
+   "quarters": [
+    {
+     "baseline_cents": 32363004,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 28236366
+    },
+    {
+     "baseline_cents": 32230404,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 29483584
+    },
+    {
+     "baseline_cents": 40087889,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 37780167
+    },
+    {
+     "baseline_cents": 28023955,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 24148439
+    }
+   ]
+  },
+  {
+   "id": "D009",
+   "name": "Quenstead Supply Co.",
+   "quarters": [
+    {
+     "baseline_cents": 7200543,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 7332001
+    },
+    {
+     "baseline_cents": 9064541,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 10040293
+    },
+    {
+     "baseline_cents": 9223322,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 9598766
+    },
+    {
+     "baseline_cents": 11437777,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 13207570
+    }
+   ]
+  },
+  {
+   "id": "D010",
+   "name": "Quenrick Distribution",
+   "quarters": [
+    {
+     "baseline_cents": 4554812,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 4740635
+    },
+    {
+     "baseline_cents": 5819383,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 6107099
+    },
+    {
+     "baseline_cents": 8868375,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 9037263
+    },
+    {
+     "baseline_cents": 6352605,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 6535343
+    }
+   ]
+  },
+  {
+   "id": "D011",
+   "name": "Ulsthurst HVAC Supply",
+   "quarters": [
+    {
+     "baseline_cents": 20005793,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 20191995
+    },
+    {
+     "baseline_cents": 32568241,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 33335487
+    },
+    {
+     "baseline_cents": 34062231,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 36866081
+    },
+    {
+     "baseline_cents": 19818352,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 20450369
+    }
+   ]
+  },
+  {
+   "id": "D012",
+   "name": "Tambcrest Supply Co.",
+   "quarters": [
+    {
+     "baseline_cents": 34985850,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 34368203
+    },
+    {
+     "baseline_cents": 33066382,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 32129572
+    },
+    {
+     "baseline_cents": 44548505,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 41313628
+    },
+    {
+     "baseline_cents": 37232415,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 36633678
+    }
+   ]
+  },
+  {
+   "id": "D013",
+   "name": "Ilskridge Equipment Supply",
+   "quarters": [
+    {
+     "baseline_cents": 8647226,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 8577778
+    },
+    {
+     "baseline_cents": 8620539,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 8152998
+    },
+    {
+     "baseline_cents": 11966732,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 11310507
+    },
+    {
+     "baseline_cents": 13206651,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 11380790
+    }
+   ]
+  },
+  {
+   "id": "D014",
+   "name": "Delmdale Distribution",
+   "quarters": [
+    {
+     "baseline_cents": 6089672,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 5987642
+    },
+    {
+     "baseline_cents": 5889490,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 5632958
+    },
+    {
+     "baseline_cents": 6982661,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 6848413
+    },
+    {
+     "baseline_cents": 6668910,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 6731928
+    }
+   ]
+  },
+  {
+   "id": "D015",
+   "name": "Varnstead Equipment Supply",
+   "quarters": [
+    {
+     "baseline_cents": 6503465,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 6958713
+    },
+    {
+     "baseline_cents": 12532716,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 14268285
+    },
+    {
+     "baseline_cents": 12685551,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 14170048
+    },
+    {
+     "baseline_cents": 9010140,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 9973766
+    }
+   ]
+  },
+  {
+   "id": "D016",
+   "name": "Sorvstead Supply Co.",
+   "quarters": [
+    {
+     "baseline_cents": 5133226,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 5100174
+    },
+    {
+     "baseline_cents": 6462169,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 6193383
+    },
+    {
+     "baseline_cents": 7552315,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 7046262
+    },
+    {
+     "baseline_cents": 5533231,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 5345440
+    }
+   ]
+  },
+  {
+   "id": "D017",
+   "name": "Ostrcrest HVAC Supply",
+   "quarters": [
+    {
+     "baseline_cents": 29194431,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 29025658
+    },
+    {
+     "baseline_cents": 39944441,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 39416404
+    },
+    {
+     "baseline_cents": 32259133,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 32589709
+    },
+    {
+     "baseline_cents": 22948367,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 25824152
+    }
+   ]
+  },
+  {
+   "id": "D018",
+   "name": "Alvangate Distribution",
+   "quarters": [
+    {
+     "baseline_cents": 5564434,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 6153865
+    },
+    {
+     "baseline_cents": 11839211,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 12216739
+    },
+    {
+     "baseline_cents": 10709696,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 11544932
+    },
+    {
+     "baseline_cents": 6053051,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 6673947
+    }
+   ]
+  },
+  {
+   "id": "D019",
+   "name": "Ilskmere Supply Co.",
+   "quarters": [
+    {
+     "baseline_cents": 11535897,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 12143479
+    },
+    {
+     "baseline_cents": 14490439,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 13822492
+    },
+    {
+     "baseline_cents": 16281297,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 15999298
+    },
+    {
+     "baseline_cents": 13710196,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 14448768
+    }
+   ]
+  },
+  {
+   "id": "D020",
+   "name": "Yelvmont Supply Co.",
+   "quarters": [
+    {
+     "baseline_cents": 11346524,
+     "enrolled": true,
+     "quarter": 1,
+     "volume_cents": 11773716
+    },
+    {
+     "baseline_cents": 13880437,
+     "enrolled": true,
+     "quarter": 2,
+     "volume_cents": 14889442
+    },
+    {
+     "baseline_cents": 13033506,
+     "enrolled": true,
+     "quarter": 3,
+     "volume_cents": 13703066
+    },
+    {
+     "baseline_cents": 13535161,
+     "enrolled": true,
+     "quarter": 4,
+     "volume_cents": 14365081
+    }
+   ]
+  }
+ ],
+ "program_year": 2025,
+ "schema_version": 1,
+ "source": "lailarallc/rebate-payout-validator @ 557ac5c (vendor/payout-math), rules B1 and B3"
+}

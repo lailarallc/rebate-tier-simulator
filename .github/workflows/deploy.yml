@@ -1,0 +1,81 @@
+name: Deploy
+
+# Threshold Math. Cloudflare Pages project `thresholdmath` (DECISIONS D12, D13).
+# PRE-LAUNCH: the page and its headers carry noindex, and no custom domain is attached. Launch adds
+# the domain job (thresholdmath.lailarallc.com) and removes noindex; tests/launch guards both.
+# Cloudflare Git integration stays OFF; this main-only workflow is the only deploy path.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Third-party actions are pinned to a full commit SHA, with the tag in the trailing comment.
+jobs:
+  verify:
+    name: Vendor hashes, Python oracle, engine parity, invariants, copy and static guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+      - name: Python oracle against the vendored Payout Math engine (stdlib only)
+        run: python -I -m unittest discover -s tests -v
+      - name: Rebuilt volumes and oracle goldens are byte-identical to the committed files
+        run: |
+          python -I scripts/build_volumes.py
+          python -I scripts/oracle.py
+          git diff --exit-code -- src/lib/data tests/golden
+      - name: Engine, parity, invariants, URL, copy and static tests (Node built-ins only)
+        run: npm test
+
+  build:
+    name: Build, then the design-gate browser test
+    # Pinned: ubuntu-latest is 26.04, which Playwright 1.60 cannot install Chromium on.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: [verify]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the static site
+        run: npm run build
+      - name: Install headless Chromium for the browser test (test-only, not shipped)
+        run: npx playwright-core install --with-deps chromium
+      - name: Design gate on the built page
+        run: npm run test:browser
+      - name: Upload the design-gate screenshots and timings
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: design-gate
+          path: test-results/
+      - name: Upload the built site
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: site
+          path: build
+
+  # Project name set explicitly so the repo name never appears on the *.pages.dev URL. Deploys only
+  # from main, never from a PR. secrets: inherit passes the org-level CLOUDFLARE_* secrets.
+  deploy:
+    name: Deploy (noindex preview, no custom domain)
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build]
+    uses: lailarallc/reusable-workflows/.github/workflows/pages-deploy.yml@v1
+    with:
+      project_name: thresholdmath
+      artifact_name: site
+    secrets: inherit

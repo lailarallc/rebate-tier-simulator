@@ -78,6 +78,31 @@ real-phone reading in gates.md.
 ### 2026-12-12 — D11. No deploy job until the tool name is settled.
 - **Why:** Cloudflare Pages project names cannot be renamed; name is owner-class.
 
+### 2026-12-12 — D12. Name is Threshold Math (owner ruling); D11 lifted.
+- **Ruling:** Tier Math failed the name screen; owner chose Threshold Math, domain
+  thresholdmath.lailarallc.com. Repo name unchanged. See `docs/name-screen.md`.
+- **Effect:** deploy job allowed. Owner asked for a noindex preview with the domain unattached.
+
+### 2026-12-12 — D13. The preview is the Pages production deployment on thresholdmath.pages.dev, noindex, no domain.
+- **Call:** Pages project `thresholdmath` (the domain's label), deployed from main by the org
+  reusable workflow. The page and `_headers` carry noindex; no domain job exists. Launch = add the
+  domain job, remove both noindex markers (`npm run test:launch` fails until both are gone and the
+  `[MAX: ...]` placeholders are filled).
+- **Why:** the reusable workflow deploys only the production branch; a branch-preview deploy would
+  set the project's production branch to the preview branch on first create. Project names cannot
+  be renamed, so the name is taken from the owner's domain, not invented.
+- **Review:** decided under the fork policy; flagged for Max.
+
+### 2026-12-12 — D14. CSP allows style attributes (style-src-attr 'unsafe-inline'); scripts stay hash-only.
+- **Why:** slider ticks are positioned with a style attribute. An attribute cannot run script; the
+  script policy is unchanged. UTM Check allowed one hashed attribute; this page needs a value per
+  control.
+
+### 2026-12-12 — D15. Member table and cliff map use content-visibility: auto.
+- **Why:** on a phone the two views sit below the controls while a slider moves; skipping their
+  paint until scrolled to keeps the drag under 100ms at 4x CPU throttle (worst run 90ms before,
+  51 to 72ms after). Their DOM still updates on every change; the browser test checks both.
+
 ---
 
 ## Data & Schema

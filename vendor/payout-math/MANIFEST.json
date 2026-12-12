@@ -1,0 +1,23 @@
+{
+  "excluded": [
+    "data/planted.csv (planted truth; never read)",
+    "generation scripts other than generate_universe.py (imported only for its rule arithmetic)"
+  ],
+  "sha256": {
+    "build/results.json": "c347a8d0e5534236da76c609bad0079d804736ebdcfb0c0d52397cc7c5f419e7",
+    "data/baselines_2024.csv": "27d4722a1a9a292ec20aa4704e6aeb6d914d4151eba577b7647f97470a279114",
+    "data/claims.csv": "142f82e2326dfe9f4d1be9a0fa30323f4f88c48e87b1f3aed127a79fc1f62ec1",
+    "data/contractors.csv": "7b79573c6cd1e1a1ed9369f1dd89753f1a64f76b22744cec658b7b3c8214bc76",
+    "data/distributors.csv": "c4d5a2cbe4aaf5a33c5fb63955f62471bed9002207dd9587d456e119e67cf2c8",
+    "data/purchase_lines.csv": "4c921fe8aa248b839905712cd06799a3514b4e1b129c264b7e270ed47068c53e",
+    "data/rebate_statements.csv": "fa04612eea87ccc540260b46b5962f4e98f5f5acf6272df7a550d882d46dfdab",
+    "data/return_credits.csv": "2d7568993c039d217b5d0950cf2bd68aa80c100e6f2bd9a6db5174a0722bfc1a",
+    "data/serial_collisions.csv": "1e2c50c0e98f9156e0863ff9139df3af43d73a48ca2134893a58a3aa002ca09d",
+    "rules/galewick-program-rules.md": "abbb2394ae4d895c8c52dfcfb0fc11863649f8c01570eafa0807a6f8f93b06da",
+    "rules/parameters.json": "fb413171602377cc0c3ac69041d0cdbfa70cdba40a1a806b46af61ec95562f6a",
+    "scripts/generate_universe.py": "6b86fc062d057fca048c0b410ffbd2bc0c109f4377792573da693775407eb559",
+    "scripts/validate.py": "398acb2f93771b9f1c8709b89993bff0a639891d87c644306e3760735499f43b"
+  },
+  "source_commit": "557ac5c4bdab60b9918cbbcb2746a8a6a210b085",
+  "source_repo": "lailarallc/rebate-payout-validator"
+}
