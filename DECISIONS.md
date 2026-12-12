@@ -163,3 +163,9 @@ This preserves the history of why something is the way it is.
 - **Perf note:** the local throttled drag read 85-105ms worst case on a machine at 100% CPU; main's
   build read 72-98ms under the same load, so the change is not the cause. CI is the gate.
 
+### 2026-12-12 — D18. Vendor source removed from "What the sources say" (owner).
+- **Owner:** paragraph 3 replaced verbatim with "Growth rebates pay for growth above a baseline.
+  Galewick's growth bonus does that against the same quarter of 2024." Enable (A6) removed from
+  the source list. Galewick is introduced as invented in the intro and in "What it cannot tell
+  you", both above the section.
+
