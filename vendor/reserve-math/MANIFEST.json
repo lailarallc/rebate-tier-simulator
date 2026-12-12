@@ -1,0 +1,10 @@
+{
+  "excluded": [
+    "everything except build/earned.json (only the published earned figures are anchors)"
+  ],
+  "sha256": {
+    "build/earned.json": "f5a367b62fd7392cb9ce08d1c646bd0b34900667a8ad4fc5aa127e5bd2334fe4"
+  },
+  "source_commit": "751073dacc7dc5a98533052c639101696302fab4",
+  "source_repo": "lailarallc/rebate-accrual-audit"
+}
