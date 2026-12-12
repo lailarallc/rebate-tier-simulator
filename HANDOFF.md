@@ -65,3 +65,17 @@ engine, parity, invariants, mutation check; U5 URL codec. Evidence: `docs/gates.
 check; scripts set `sys.dont_write_bytecode = True`.
 
 **Next:** owner rules on the name; owner says whether to push main and build/readiness. Then U6.
+
+## 2026-12-12 — Threshold Math built through U9 + view 5; noindex preview live
+
+**Did:** name ruling logged (Threshold Math; Tier Math failed). D12-D15. SvelteKit shell in
+lailara-frame v1.5.1; five views; CI (Python oracle, rebuild check, node suite, Chromium design
+gate); PR #1 merged; preview at https://thresholdmath.pages.dev (noindex, no domain). Gate results
+in `docs/gates.md`.
+
+**Learned:** lailara-frame's 640px rule sets overflow-x: hidden on `.lailara-container`, which
+breaks position: sticky, so the page uses its own container. A measured-width chart in a grid
+column needs `minmax(0, 1fr)`. Full-page screenshots skip content-visibility: auto sections.
+
+**Open:** real-phone reading (owner); intro, verdict sentence, practitioner note (owner); U10 reset
+toggle (last); launch = domain job, remove noindex, `npm run test:launch` green.
