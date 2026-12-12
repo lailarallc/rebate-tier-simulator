@@ -1,10 +1,6 @@
 // Every visitor-facing string that depends on a figure. Figures come from the engine; this module
 // only formats them. Pre-registered in tests/copy.test.mjs (RULES section 9).
 
-export const PLACEHOLDERS = Object.freeze({
-	practitioner: '[MAX: practitioner note]'
-});
-
 // Owner copy, verbatim (2026-12-12). Not edited here.
 export const INTRO =
 	'Galewick Climate Systems pays 20 distributors a tiered volume rebate. Below are its published rules and its 2025 purchases, both invented for this site. Drag a threshold or a rate and watch what the program pays, who gets it, and who ends up one good quarter short of the next tier.';

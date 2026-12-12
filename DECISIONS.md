@@ -150,3 +150,16 @@ This preserves the history of why something is the way it is.
   $375,873.33, $20,635.43 less than published; 3 distributors within reach, 2 at Tier 4. Annual
   flooring also moves some all-Tier-2 distributors by +$0.02.
 - **Review:** decided under the fork policy; flagged for Max.
+
+### 2026-12-12 — D17. Launch: "What the sources say" replaces the practitioner note; site indexable on thresholdmath.lailarallc.com.
+- **Owner:** "rewrite as what sources say"; launch delegated ("Claude Code can do the launch and
+  all that").
+- **Did:** the section is written from A4-A6 only, with the published jumps computed by the
+  engine; no new source, no figure taken from a source. noindex removed from the page and the
+  headers together; canonical set to the custom domain; domain job added (UTM Check pattern);
+  `npm run test:launch` now runs in CI, so noindex or a placeholder can't come back unnoticed.
+- **Not done:** the repo stays private. Making it public is a separate visibility flip, not part
+  of "launch"; asked of the owner.
+- **Perf note:** the local throttled drag read 85-105ms worst case on a machine at 100% CPU; main's
+  build read 72-98ms under the same load, so the change is not the cause. CI is the gate.
+

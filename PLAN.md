@@ -41,7 +41,7 @@ Readiness gate (U1-U5) closes before any view code.
 - [x] U8. Member table (view 3)
 - [x] U9. Cliff map (view 4) and latency measurement
 - [x] U10. Reset period toggle (only if the owner keeps it)
-- [x] U11. Method and limits (view 5) and design gate (practitioner note still a placeholder)
+- [x] U11. Method and limits (view 5) and design gate
 
 ## Out of scope for this arc
 

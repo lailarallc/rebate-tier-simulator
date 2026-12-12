@@ -3,7 +3,7 @@
 	// about the published rules are computed from the engine, never typed.
 	import { PUBLISHED } from '../engine/design.js';
 	import { jumpAt } from '../engine/payout.js';
-	import { PLACEHOLDERS, formatCents, formatDollars, formatRate } from '../copy.js';
+	import { formatCents, formatDollars, formatRate } from '../copy.js';
 
 	let { parityCents } = $props();
 	const [t2, t3, t4] = PUBLISHED.thresholds;
@@ -87,8 +87,24 @@
 			</li>
 		</ul>
 
-		<h3>From practice</h3>
-		<p class="practitioner">{PLACEHOLDERS.practitioner}</p>
+		<h3>What the sources say</h3>
+		<p data-testid="sources-say">
+			O'Brien's FTC paper treats an all-units threshold as a break in the schedule: one more dollar of buying moves every
+			dollar of the period to the higher rate. At Galewick that break is worth {formatCents(jumpAt(2, PUBLISHED))} at
+			{formatDollars(t2)} and {formatCents(jumpAt(3, PUBLISHED))} at {formatDollars(t3)}, which is why the cliff map marks
+			who sits just below a threshold.
+		</p>
+		<p>
+			Chen and Robinson find that a supplier does at least as well with the best incremental schedule as with the best
+			all-unit one, and that the gap narrows as the number of breakpoints grows. They study optimal schedules, not this
+			one. Galewick already runs its top tier incremental, where crossing {formatDollars(t4)} adds
+			{formatCents(jumpAt(4, PUBLISHED))}; the page shows what switching the other two tiers would cost or save, and leaves
+			the choice to the program owner.
+		</p>
+		<p>
+			Groves, writing for Enable, describes growth rebates as paying for growth above a baseline. Galewick's growth bonus
+			does that against the same quarter of 2024. Enable sells rebate software; no figure on this page depends on it.
+		</p>
 	</div>
 </section>
 

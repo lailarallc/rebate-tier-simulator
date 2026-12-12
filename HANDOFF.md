@@ -97,3 +97,9 @@ Suites: node 124, Python OK, browser 16.
 
 Owner's real-phone reading passed ("it works"; model not recorded). Design gate PASS on every
 item. **Open:** practitioner note; launch (domain job, remove noindex, `npm run test:launch`).
+
+## 2026-12-12 — Launched
+
+"What the sources say" replaces the practitioner placeholder (D17). noindex removed, canonical
+and domain job added; launch guard in CI. Live: https://thresholdmath.lailarallc.com.
+**Open:** repo visibility (private; owner's call). Nothing else in PLAN.md.
