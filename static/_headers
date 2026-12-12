@@ -1,0 +1,10 @@
+# Cloudflare Pages headers. The meta CSP that SvelteKit writes into index.html carries script-src
+# with the boot-script hash; this header repeats the no-egress directives and adds the ones a meta
+# CSP cannot carry. It sets no default-src or script-src: those would block the hashed boot script.
+# Pre-launch: X-Robots-Tag noindex stays until launch (removed with the robots meta tag).
+/*
+  Content-Security-Policy: connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Robots-Tag: noindex, nofollow
