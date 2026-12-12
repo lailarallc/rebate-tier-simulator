@@ -19,12 +19,64 @@ Each entry:
 
 ## Architecture & Pipeline
 
-[First arch decision goes here. Example structure:]
+All entries below: 2026-12-12, decided under the fork policy, **flagged for Max's review**.
+Each is reversible.
 
-### YYYY-MM-DD — [Decision in one line]
-- **Why:** [reasoning, including alternatives considered]
-- **Scope:** [global / file / deliverable / etc.]
-- **Do not:** [anti-instruction, if applicable]
+### 2026-12-12 — D1. Tier: Heavy.
+- **Why:** Both rebate-lane siblings are Heavy; the brief names /ce gates and a design gate.
+- **Scope:** global
+
+### 2026-12-12 — D2. Vendor Payout Math at origin/main 557ac5c; Reserve Math earned.json at 751073d.
+- **Why:** Fleet pattern (Reserve Math D3). 557ac5c's vendored files are byte-identical to Reserve
+  Math's pin 75d6315 (`git diff --stat` empty on data, rules, scripts, build); pin the current main.
+- **Scope:** vendor/
+- **Do not:** edit either upstream repo from here; vendor generation code other than
+  generate_universe.py; vendor planted.csv.
+
+### 2026-12-12 — D3. Parity anchor is earned, not paid: 39,650,876 cents.
+- **Why:** The simulator computes what rules pay. Reserve Math publishes it directly; Payout Math's
+  tier family paid 40,197,121 − over 966,694 + under 420,449 nets to the same figure. Paid
+  includes planted defects no design can reproduce.
+- **Scope:** parity tests, ANCHORS A2/A3
+
+### 2026-12-12 — D4. JS port with the Python engine as CI oracle, not Pyodide (brief Q5).
+- **Why:** Drag under 100ms and fast first paint rule out a Python runtime download; parity tests
+  catch drift.
+- **Scope:** src/lib/engine, scripts/oracle.py
+
+### 2026-12-12 — D5. Per-tier method control replaces the single retro/incremental toggle.
+- **Why:** The published design is mixed (Tiers 2-3 retroactive, Tier 4 incremental); one toggle
+  cannot represent it. Table B2 publishes a method per tier, so each control maps to a rule.
+  Incremental at tier k = P_{k-1}(threshold_k) + floor(rate_k × (v − threshold_k)); reproduces
+  Python `correct_rebate` and `rebate_cents(..., "incremental")`.
+- **Scope:** engine, RULES.md
+
+### 2026-12-12 — D6. Thresholds strictly ascending; rates non-decreasing.
+- **Why:** With a descending rate, switching a tier to incremental can raise a payout, breaking
+  the brief's frozen invariant 3.
+- **Scope:** controls, URL validation
+
+### 2026-12-12 — D7. Within reach = at least 90% of a threshold and below it, per quarter (brief Q3).
+- **Why:** Brief suggests 10%; frozen before any count is computed (pre-registration). The verdict
+  counts distributors with any quarter within reach; the cliff map shows the per-quarter count.
+- **Do not:** tune after seeing the count.
+
+### 2026-12-12 — D8. Stack: SvelteKit 2 + adapter-static + Svelte 5 + Vite 8 at repo root;
+node:test for JS; Python 3.13 stdlib `python -I` for the oracle.
+- **Why:** Matches UTM Check (the client-side sibling) and the rebate lane's Python oracle pattern.
+  Dependencies are the same as UTM Check's; each will be explained before install.
+- **Scope:** global
+
+### 2026-12-12 — D9. Live compute in the browser for payouts only; data precomputed and bundled.
+- **Why:** Departure from the fleet's static-precompute line, required by the brief's drag
+  interaction. Volumes are a bundled JSON module, no runtime fetch.
+
+### 2026-12-12 — D10. "Mid-range phone" = Chromium at 375x812 with 4x CPU throttle, plus one
+real-phone reading in gates.md.
+- **Why:** CI cannot hold a phone; 4x throttle is the common mid-tier proxy.
+
+### 2026-12-12 — D11. No deploy job until the tool name is settled.
+- **Why:** Cloudflare Pages project names cannot be renamed; name is owner-class.
 
 ---
 
