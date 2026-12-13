@@ -67,3 +67,17 @@ Readiness gate (U1-U5) closes before any view code.
 ## Improvement history
 
 <!-- Entries are added by /improve — don't delete this section -->
+
+### 2026-12-12 — Improvement pass
+- **Trigger:** user-initiated, ahead of /publish.
+- **What was reviewed:** workflow files, code, tests, dependencies, docs, git hygiene; whole-repo
+  ce-code-review (eight reviewers, D19) including security.
+- **What was fixed:** code review fixes in PR #9 (copy link matches screen, URL writer retries a
+  throttled write, stale notes clear, writer and invariant tests); CLAUDE.md stack, entry point,
+  name and voice filled; three failures captured in FAILURES.md.
+- **Deferred:** SvelteKit 3 upgrade (npm audit: 1 high, 2 low in dev-only SvelteKit 2 / cookie;
+  the advisories cover form actions, remote functions and cookies, which a fully static build
+  does not use; runtime audit 0); hand-worked quarterly verdict fixture; extra clamp-branch tests;
+  tests mirroring src/; oracle rebuild test writing to a temp dir; view state (scope, quarter,
+  sort) in the URL. See D19.
+- **Next review:** 2026-12-26.
