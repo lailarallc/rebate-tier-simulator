@@ -7,7 +7,8 @@ Tier: Heavy
 Interactive, client-side simulator for the Galewick rebate program (third tool in the rebate lane,
 beside Payout Math and Reserve Math). The program owner drags tier thresholds and rates and sees
 what the program pays, who gets it, and who sits within reach of a cliff. Repo name is permanent
-and is not the tool name (tool name is owner-class; working name Tier Math). Input brief:
+and is not the tool name. Tool name: Threshold Math (owner ruling), live at
+https://thresholdmath.lailarallc.com. Input brief:
 `docs/BRIEF.md` (process input, not a spec).
 
 **Business question this project answers:** Drag the thresholds and rates; what does the program
@@ -15,11 +16,14 @@ pay, who gets it, and who sits within reach of a cliff?
 
 ## Stack and tools
 
-- Primary language: JavaScript (browser engine, no framework) + Python stdlib as the CI oracle
+- Primary language: JavaScript (Svelte 5 components on SvelteKit 2 with adapter-static, built by
+  Vite; the engine in src/lib/engine is plain JS) + Python stdlib as the CI oracle
   (rebate-payout-validator engine, vendored at a pinned commit, hash-checked). Confirm in
   DECISIONS before adding anything.
-- Key packages/libraries: none yet
-- Entry point: TBD by /ce:plan
+- Key packages/libraries: dev only: @sveltejs/kit, @sveltejs/adapter-static, svelte, vite,
+  playwright-core (browser tests). No runtime dependencies.
+- Entry point: src/routes/+page.svelte (the page); src/lib/engine/payout.js (scoring).
+  Tests: `npm test`, `npm run test:py`, `npm run test:browser`, `npm run test:launch`.
 - Other tools: house static deploy + org deploy workflow, lailara-frame styling. Read the Lailara
   design system before any UI code.
 
@@ -36,8 +40,8 @@ FAILURES.md as relevant.
 
 ## Voice and standards
 
-- [Describe how written output should sound — e.g., "casual and
-  clear", "professional but approachable", "technical and precise"]
+- Economist-style: declarative, concrete, figures from the engine (house README standard). No
+  "this tool helps" framing.
 - No marketing voice or consultant filler ("leverage," "synergy,"
   "best-in-class," "unlock," "drive value")
 - No hedging that softens a real finding

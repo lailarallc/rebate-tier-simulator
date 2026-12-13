@@ -106,3 +106,10 @@ and domain job added; launch guard in CI. Live: https://thresholdmath.lailarallc
 Launch check passed (docs/gates.md). Zone-wide finding: Cloudflare bot-detection script blocked
 by the CSP on the custom domain, same on UTM Check; owner's call.
 
+## 2026-12-12 — Sources edit, code review, improve pass, then /publish
+
+- View 5 paragraph 3 replaced with the owner's sentence; vendor source removed (D18, PR #8, live).
+- Whole-repo ce-code-review: no P0/P1, security clean; fixes merged in PR #9 (D19), live.
+- /improve: CLAUDE.md filled, FAILURES.md filled, Improvement history entry in PLAN.md.
+- **Next:** /publish (repo still private). Deferred items listed in PLAN.md improvement history.
+
