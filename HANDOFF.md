@@ -113,3 +113,22 @@ by the CSP on the custom domain, same on UTM Check; owner's call.
 - /improve: CLAUDE.md filled, FAILURES.md filled, Improvement history entry in PLAN.md.
 - **Next:** /publish (repo still private). Deferred items listed in PLAN.md improvement history.
 
+## 2026-12-12 19:40
+
+**Started from:** Site launched; repo private; /publish gate failed (no code review or /improve on record).
+
+**Did:** Owner's growth sentence in view 5, vendor source removed (D18, PR #8). Whole-repo
+ce-code-review, eight reviewers, no P0/P1 (D19, PR #9): copy link built from the design on screen,
+URL writer retries throttled writes, stale threshold notes clear on period switch, typed-entry
+error clears on value change. /improve: CLAUDE.md filled, FAILURES.md filled (PR #10). /publish:
+all gates passed; owner confirmed after the email check (same address public on Payout Math);
+repo flipped public. Description, homepage and topics set to match the sibling repos.
+
+**State:** Public repo, live site at main, all suites green (node 126, Python, launch 3, browser 16).
+Health tracker row updated (code review, improve, dep audit: 2026-12-12).
+
+**Next:** Nothing required. Deferred, in PLAN.md improvement history: SvelteKit 3 upgrade (dev-only
+audit findings); hand-worked quarterly verdict fixture; clamp-branch tests; typed-entry error
+persists if Reset leaves the value unchanged; scope/quarter/sort not in the URL. Next /improve due
+2026-12-26.
+
