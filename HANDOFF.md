@@ -132,3 +132,15 @@ audit findings); hand-worked quarterly verdict fixture; clamp-branch tests; type
 persists if Reset leaves the value unchanged; scope/quarter/sort not in the URL. Next /improve due
 2026-12-26.
 
+
+## 2026-12-16
+
+**What changed:** Max's sign-off on the live page recorded, 2026-12-16 (docs/gates.md).
+
+**Why:** Owner's step 14.
+
+**State:** Live site at main a1aa78f, unchanged. The case study is live at https://lailarallc.com/work/threshold-math in Shawn's copy (website PR #50). It is listed on /work beside Reserve Math, on /rebate-data and in the sitemap. The profile README row is merged (MsShawnP/MsShawnP PR #3).
+
+**Next:** Nothing required. Next /improve due 2026-12-26.
+
+---

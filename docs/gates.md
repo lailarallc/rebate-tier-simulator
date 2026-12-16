@@ -90,3 +90,8 @@ console shows one CSP error on the custom domain (not on thresholdmath.pages.dev
 the same. Visitors are unaffected. Clearing it means turning off the zone's JavaScript detections
 or loosening every fleet CSP; left as is.
 
+
+## Max's sign-off: SIGNED, 2026-12-16
+
+Max signed off on the live page (https://thresholdmath.lailarallc.com, main @ a1aa78f) on
+2026-12-16. Recorded at the owner's instruction (step 14).
