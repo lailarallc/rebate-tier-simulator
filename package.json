@@ -18,5 +18,8 @@
     "playwright-core": "1.60.0",
     "svelte": "^5.60.2",
     "vite": "^8.4.2"
+  },
+  "overrides": {
+    "cookie": "^0.7.2"
   }
 }
