@@ -9,6 +9,20 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-23 — 2027 refresh
+
+**Did:** Frame 1.6.0 (2027 colors, Source Serif 4, shared tab icon), header link to the write-up,
+three-lane footer, a first-person line, "Who Gains, Who Loses, and What the Move Costs" on view 1
+with a worked example, "How to Check These Figures", title-case headings, red removed from the
+eyebrow and the cliff map.
+
+**State:** 128 node tests, 30 Python tests, 16 browser tests and 3 launch tests pass. Published
+total unchanged. Checked at 1440 and 375; nothing scrolls sideways.
+
+**Next:** new screenshot, video and share image, once and last.
+
+---
+
 ## 2026-12-12 — Project initialized and planned
 
 **Started from:** Brief `docs/BRIEF.md` (copied from `projects/TIER_MATH_BRIEF.md`, SHA-256 identical).

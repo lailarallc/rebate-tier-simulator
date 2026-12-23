@@ -1,19 +1,19 @@
 {
   "source_repo": "lailarallc/lailara-frame",
-  "source_tag": "v1.5.1",
-  "source_commit": "76fcebcec51d9261979824bd2286ce9edf423f87",
+  "source_version": "1.6.0",
+  "source_commit": "30d5e0390b39aeb30baf882d5d30afdd23342d91",
   "served_at": "static/lailara/",
-  "note": "Source Sans 400 faces are the corrected v1.5.1 cuts (15696 / 33024 bytes); the frame repo guards usWeightClass.",
+  "note": "Frame 1.6.0: the 2027 palette and Source Serif 4. Vendored from main at the merge commit; the v1.6.0 tag had not been pushed when this was vendored.",
   "sha256": {
-    "lailara-frame.css": "a409a0c45a9eda9eea3aecec87f60b91eb4a78ca474ec7987d1b6820420f5405",
     "LICENSE": "95b72a0262cb098de83d3986452cd6218eb5fba81326300eeed3ddc4dab9e0b9",
-    "fonts/playfair-display-latin-700.woff2": "28453852ea165c47b5a941be00e418402e1407002ed87507f062a1e316328fe6",
-    "fonts/playfair-display-latin-ext-700.woff2": "edb9f5d879b30c617698bcc288692c339d5a0a2464a5476f00025195e5cad166",
-    "fonts/playfair-display-latin-ext.woff2": "42898ad49a6b23f32b109243e1df596edf831015ed685f429e4dafbb181d599d",
-    "fonts/playfair-display-latin.woff2": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2",
     "fonts/source-sans-3-latin-600.woff2": "14527d193b0e30bc32ef931549a246cdfd286573bb12869b7e052b8101a39d38",
     "fonts/source-sans-3-latin-ext-600.woff2": "5727d1da676bb59d22a985ccb0506219e25e847738214fec4eb00c17bed81ffc",
     "fonts/source-sans-3-latin-ext.woff2": "f5706bb057951632456ecbc496dfd01f0e1598718cb31c464c74a6b1fe79c837",
-    "fonts/source-sans-3-latin.woff2": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b"
+    "fonts/source-sans-3-latin.woff2": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b",
+    "fonts/source-serif-4-latin-600.woff2": "f2b7e1cf1d277b7608231868135648f8ad8e2b58d8e97ca088bee15dc357bee7",
+    "fonts/source-serif-4-latin-ext-600.woff2": "ba70bfd7a5f52800fb9abedfe1926db2b1b614b10cb8ac1e5798a14fb06a02d4",
+    "fonts/source-serif-4-latin-ext.woff2": "78ff74ea29d0cc5594ff9efd5c0a30911691b89e9021e7bcf118b95e285e007f",
+    "fonts/source-serif-4-latin.woff2": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+    "lailara-frame.css": "a8239a907e647f07e5693eb523a684c86bbc4ef06ec44d8c0668617cf690e662"
   }
 }

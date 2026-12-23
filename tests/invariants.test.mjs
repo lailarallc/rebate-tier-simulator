@@ -166,3 +166,18 @@ test('annual reset leaves the quarterly default and parity untouched', () => {
 	assert.equal(PUBLISHED.reset, undefined);
 	assert.equal(total(structuredClone(PUBLISHED)), 39_650_876);
 });
+
+test('who gains and who loses: the two sums are the change in payout, on every random design', () => {
+	const r = rng(SEED ^ 0x2027);
+	const pub = verdict(PUBLISHED, volumes);
+	assert.deepEqual([pub.gainers, pub.gainCents, pub.losers, pub.lossCents, pub.unchanged], [0, 0, 0, 0, pub.distributors]);
+	for (let i = 0; i < N; i++) {
+		const d = randomDesign(r);
+		const v = verdict(d, volumes);
+		assert.equal(v.gainCents - v.lossCents, v.deltaCents);
+		assert.equal(v.gainers + v.losers + v.unchanged, v.distributors);
+		assert.equal(v.gainers, v.members.filter((m) => m.deltaCents > 0).length);
+		assert.equal(v.lossCents, v.members.filter((m) => m.deltaCents < 0).reduce((t, m) => t - m.deltaCents, 0));
+		assert.ok(v.gainCents >= 0 && v.lossCents >= 0);
+	}
+});

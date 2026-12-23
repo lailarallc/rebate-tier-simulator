@@ -60,6 +60,26 @@ export function topTierLine(n, of) {
 	return n === 0 ? 'No distributor reaches Tier 4' : `${n} of ${of} distributors`;
 }
 
+const plural = (n) => (n === 1 ? '1 distributor' : `${n} distributors`);
+
+/** Who gains against the published rules, and what that adds to the payout. */
+export function gainLine(n, cents) {
+	return n === 0 ? 'No distributor gains' : `${plural(n)}, ${formatSignedCents(cents)} in all`;
+}
+
+/** Who loses against the published rules, and what that takes off the payout. */
+export function loseLine(n, cents) {
+	return n === 0 ? 'No distributor loses' : `${plural(n)}, ${formatCents(-cents)} in all`;
+}
+
+export function unchangedLine(n, of) {
+	return n === of ? `All ${of} distributors` : `${n} of ${of} distributors`;
+}
+
+// Shown until a rule is moved: with nothing changed there is no one to count.
+export const GAIN_LOSE_PROMPT =
+	'Move a threshold or a rate, and this line counts who is paid more, who is paid less, and what the move costs.';
+
 export function methodLine(methods) {
 	return methods.map((m, i) => `Tier ${i + 2} ${m}`).join(', ');
 }

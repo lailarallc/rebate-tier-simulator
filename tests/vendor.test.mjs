@@ -38,14 +38,16 @@ test('planted truth is not vendored', () => {
 	assert.equal(existsSync(join(VENDOR, 'payout-math', 'data', 'planted.csv')), false);
 });
 
-test('lailara-frame v1.5.1 served from static/lailara matches its MANIFEST hash for hash', () => {
+test('lailara-frame 1.6.0 served from static/lailara matches its MANIFEST hash for hash', () => {
 	const m = JSON.parse(readFileSync(join(VENDOR, 'lailara-frame', 'MANIFEST.json'), 'utf8'));
-	assert.equal(m.source_tag, 'v1.5.1');
+	assert.equal(m.source_version, '1.6.0');
+	assert.ok(m.source_commit.startsWith('30d5e03'), `pinned commit is ${m.source_commit}`);
+	assert.match(readFileSync(join(ROOT, 'static', 'lailara', 'lailara-frame.css'), 'utf8'), /lailara-frame\.css — v1\.6\.0/);
 	const root = join(ROOT, 'static', 'lailara');
 	const onDisk = walk(root).map((p) => relative(root, p).split(sep).join('/')).sort();
 	assert.deepEqual(onDisk, Object.keys(m.sha256).sort());
 	for (const [rel, want] of Object.entries(m.sha256)) {
 		const got = createHash('sha256').update(readFileSync(join(root, rel))).digest('hex');
-		assert.equal(got, want, `static/lailara/${rel} drifted from v1.5.1`);
+		assert.equal(got, want, `static/lailara/${rel} drifted from 1.6.0`);
 	}
 });

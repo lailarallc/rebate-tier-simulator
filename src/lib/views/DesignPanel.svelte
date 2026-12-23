@@ -40,7 +40,7 @@
 </script>
 
 <section class="panel" aria-labelledby="design-title">
-	<h2 id="design-title" class="ll-section-title">The rules</h2>
+	<h2 id="design-title" class="ll-section-title">The Rules</h2>
 	<p class="panel-lede">Every control starts at Galewick's published rule. The tick under each slider marks it.</p>
 
 	{#each [2, 3, 4] as k (k)}
@@ -174,8 +174,8 @@
 	legend {
 		font-family: var(--ll-serif);
 		font-size: 18px;
-		font-weight: 700;
-		color: var(--ll-london-5);
+		font-weight: 600;
+		color: var(--ll-chicago-10);
 		padding: 0 0 var(--ll-space-sm);
 	}
 	.method-label {

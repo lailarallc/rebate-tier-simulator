@@ -185,3 +185,12 @@ This preserves the history of why something is the way it is.
   clamp-branch cases; the oracle rebuild test overwrites tracked files; oracle.py loads data at
   import; scope, quarter and sort are view state not kept in the URL.
 
+## 2026-12-23 — 2027 refresh: frame 1.6.0, and who gains, who loses and the cost
+
+- **Decision (owner, 2027 plan):** Threshold Math takes its pass: the 2027 frame, colors and tab icon, a first-person line in voice v3, and its upgrade.
+- **Upgrade.** `verdict()` now returns who is paid more and who is paid less than under the published rules, with each sum. Gains less losses equal the change in payout (tested on 400 random designs). View 1 shows the three figures once a rule is moved, and one button applies a worked example: the Tier 2 threshold up by one step of ten thousand dollars.
+- **Frame.** Re-vendored from lailara-frame main at 30d5e03 (version 1.6.0). The manifest records the commit and the version, not a tag: the v1.6.0 tag could not be pushed from the session that vendored it.
+- **Colors.** The eyebrow and the threshold lines on the cliff map were red. Red is for errors and delete only (owner rule), so both are now logo green. The control's held-value note stays red: it is a validation message.
+- **Owner copy unchanged.** INTRO and VERDICT_SENTENCE are verbatim. Headings are title case (owner ruling, 2026-12-22); the browser test's heading check follows.
+- **Not added:** the one-page PDF, number links and ranges. Those are for the ten best tools, and this is not one of them.
+

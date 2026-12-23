@@ -56,7 +56,7 @@ test('launched: indexable, canonical on the custom domain, no noindex in the she
 	assert.doesNotMatch(headers, /^\s*Content-Security-Policy:.*(default-src|script-src)/m, 'would block the hashed boot script');
 });
 test('footer first line is the house line, verbatim', () => {
-	assert.match(src['src/routes/+layout.svelte'], /Built by <a href="https:\/\/lailarallc\.com"[^>]*>Lailara LLC<\/a>: data hygiene and process hygiene\./);
+	assert.match(src['src/routes/+layout.svelte'], /Built by <a href="https:\/\/lailarallc\.com"[^>]*>Lailara LLC<\/a>: data operations, data and process hygiene, and business intelligence\./);
 });
 test('no [MAX: ...] placeholder is left in any source file', () => {
 	assert.doesNotMatch(Object.values(src).join('\n'), /\[MAX:/);

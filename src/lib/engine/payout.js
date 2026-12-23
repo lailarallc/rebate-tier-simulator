@@ -133,10 +133,20 @@ export function verdict(d, volumes) {
 		if (qs.some((q) => q.nearCliff)) nearCliffDistributors++;
 		if (qs.some((q) => q.tier === 4)) topTierDistributors++;
 	});
+	// Who gains and who loses against the published rules, and by how much in all. The two sums,
+	// gain less loss, are the change in what the program pays.
+	const deltas = current.members.map((m, i) => m.total - published.members[i].total);
+	const up = deltas.filter((x) => x > 0);
+	const down = deltas.filter((x) => x < 0);
 	return {
 		totalCents: current.total,
 		publishedTotalCents: published.total,
 		deltaCents: current.total - published.total,
+		gainers: up.length,
+		gainCents: up.reduce((s, x) => s + x, 0),
+		losers: down.length,
+		lossCents: down.reduce((s, x) => s - x, 0),
+		unchanged: deltas.length - up.length - down.length,
 		reset: resetOf(d),
 		distributors: current.members.length,
 		nearCliffDistributors,
