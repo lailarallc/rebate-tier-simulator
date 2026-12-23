@@ -57,7 +57,7 @@
 </script>
 
 <section class="members" id="members" aria-labelledby="members-title">
-	<h2 id="members-title" class="ll-section-title">Who gets what</h2>
+	<h2 id="members-title" class="ll-section-title">Who Gets What</h2>
 	<p class="lede">Each distributor's qualifying volume, tier and payout {scopeWord}, under the published rules and under this design.</p>
 
 	<div class="controls">

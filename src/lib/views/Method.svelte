@@ -13,10 +13,10 @@
 </script>
 
 <section class="method" id="method" aria-labelledby="method-title">
-	<h2 id="method-title" class="ll-section-title">Method and limits</h2>
+	<h2 id="method-title" class="ll-section-title">Method and Limits</h2>
 
 	<div class="ll-column">
-		<h3>What the page computes</h3>
+		<h3>What the Page Computes</h3>
 		<p>
 			Each quarter, each distributor's qualifying volume (equipment purchases less returns credited in the quarter) is
 			placed in the highest tier whose threshold it meets or passes. Under a retroactive tier the rate pays on every
@@ -25,18 +25,18 @@
 			hurdle share of the same quarter of 2024. Each amount is rounded down to the cent, as the program rules require.
 		</p>
 
-		<h3>How it was checked</h3>
+		<h3>How I Checked It</h3>
 		<p>
 			Under the published rules the page pays {formatCents(parityCents)} for 2025. That is the figure the
 			<a href="https://payoutmath.lailarallc.com" target="_blank" rel="noopener">Payout Math</a> audit and the
 			<a href="https://reservemath.lailarallc.com" target="_blank" rel="noopener">Reserve Math</a> accrual both reach, and
-			it matches them to the cent for every distributor in every quarter. The arithmetic in this page was also checked
+			it matches them to the cent for every distributor in every quarter. I also checked the arithmetic in this page
 			against the Python engine behind both tools on the published rules and on a set of designs drawn at random, and
 			against frozen rules: raising a rate never lowers the total, and switching a tier from retroactive to incremental
 			never raises any distributor's payout.
 		</p>
 
-		<h3>What the published rules get right, and what they cost</h3>
+		<h3>What the Published Rules Get Right, and What They Cost</h3>
 		<p>
 			Tier 4 is incremental. Crossing {formatDollars(t4)} adds {formatCents(jumpAt(4, PUBLISHED))} to the quarter: the
 			{formatRate(r4)} rate pays only on dollars above the threshold, so there is no step for a distributor to buy into at
@@ -45,7 +45,7 @@
 			{formatRate(r3)} replaces {formatRate(r2)} on the whole quarter.
 		</p>
 
-		<h3>What it cannot tell you</h3>
+		<h3>What It Cannot Tell You</h3>
 		<p>
 			Volumes do not move. The page shows what a design would have paid on the volume Galewick's distributors actually
 			bought in 2025, not what volume a design would produce. A distributor just short of a threshold might buy more to
@@ -81,7 +81,7 @@
 			</li>
 		</ul>
 
-		<h3>What the sources say</h3>
+		<h3>What the Sources Say</h3>
 		<p data-testid="sources-say">
 			O'Brien's FTC paper treats an all-units threshold as a break in the schedule: one more dollar of buying moves every
 			dollar of the period to the higher rate. At Galewick that break is worth {formatCents(jumpAt(2, PUBLISHED))} at
@@ -107,8 +107,8 @@
 	h3 {
 		font-family: var(--ll-serif);
 		font-size: 18px;
-		font-weight: 700;
-		color: var(--ll-london-5);
+		font-weight: 600;
+		color: var(--ll-chicago-10);
 		margin: var(--ll-space-lg) 0 var(--ll-space-xs);
 	}
 	p,

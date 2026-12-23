@@ -7,7 +7,7 @@
 	import { scoreDesign, verdict } from '$lib/engine/payout.js';
 	import { applyChange } from '$lib/state/clamp.js';
 	import { createUrlWriter, decodeDesign, encodeDesign } from '$lib/state/url.js';
-	import { INTRO, compactVerdict } from '$lib/copy.js';
+	import { INTRO, compactVerdict, formatCents } from '$lib/copy.js';
 	import Verdict from '$lib/views/Verdict.svelte';
 	import DesignPanel from '$lib/views/DesignPanel.svelte';
 	import MemberTable from '$lib/views/MemberTable.svelte';
@@ -105,10 +105,15 @@
 	<header class="intro ll-column">
 		<h1 class="title">Threshold Math</h1>
 		<p class="intro-text">{INTRO}</p>
+		<p class="intro-text mine">
+			I wrote the arithmetic behind this page to match Payout Math and Reserve Math to the cent. Move one rule and
+			the page counts who is paid more, who is paid less, and what the move costs. Galewick Climate Systems is an
+			invented company, and its figures are a synthetic dataset.
+		</p>
 	</header>
 
 	<div bind:this={verdictEl}>
-		<Verdict {result} {design} {reason} />
+		<Verdict {result} {design} {reason} onexample={(value) => change({ field: 'threshold', tier: 2, value }, true)} />
 	</div>
 
 	<div class="bar" class:shown={barVisible} aria-hidden={!barVisible}>
@@ -120,6 +125,7 @@
 		<a href="#members">Who gets what</a>
 		<a href="#cliff-map">Who sits just short</a>
 		<a href="#method">Method and limits</a>
+		<a href="#check">Check it</a>
 	</nav>
 
 	<div class="work">
@@ -133,6 +139,31 @@
 	</div>
 
 	<Method {parityCents} />
+
+	<section class="check ll-column" id="check" aria-labelledby="check-title">
+		<h2 id="check-title" class="ll-section-title">How to Check These Figures</h2>
+		<ol>
+			<li>
+				<strong>Start from the published rules.</strong> Press Reset. The page should pay {formatCents(parityCents)},
+				the figure Payout Math and Reserve Math both reach for the distributor rebate.
+			</li>
+			<li>
+				<strong>Work one distributor by hand.</strong> In <a href="#members">Who Gets What</a>, take a volume and its
+				tier, and apply the rate from <a href="#design-title">The Rules</a>. A retroactive tier pays its rate on the
+				whole quarter. Your answer should match the payout to the cent.
+			</li>
+			<li>
+				<strong>Add up a move.</strong> Change one threshold. The gains less the losses at the top of the page
+				should equal the change in what the program pays, and the Change column should add up to the same figure.
+			</li>
+			<li>
+				<strong>Take the code.</strong> The arithmetic, the volumes and the tests are in the
+				<a href="https://github.com/lailarallc/rebate-tier-simulator" target="_blank" rel="noopener">public repository</a>.
+				Every figure on this page is counted, not estimated, so none carries a range.
+			</li>
+		</ol>
+		<p><a href="https://lailarallc.com/work/threshold-math" target="_blank" rel="noopener">Read the write-up</a></p>
+	</section>
 
 	<p class="visually-hidden" aria-live="polite">{announced}</p>
 </div>
@@ -148,10 +179,10 @@
 	.title {
 		font-family: var(--ll-serif);
 		font-size: 44px;
-		font-weight: 700;
+		font-weight: 600;
 		letter-spacing: -0.01em;
 		line-height: 1.1;
-		color: var(--ll-london-5);
+		color: var(--ll-chicago-10);
 		margin: 0 0 var(--ll-space-sm);
 	}
 	.intro-text {
@@ -159,6 +190,26 @@
 		line-height: 1.6;
 		color: var(--ll-london-20);
 		margin: 0 0 var(--ll-space-xl);
+	}
+	.intro-text.mine {
+		margin-top: calc(-1 * var(--ll-space-base));
+	}
+	.check {
+		margin-top: var(--ll-space-3xl);
+		font-size: 17px;
+		line-height: 1.6;
+		color: var(--ll-london-20);
+	}
+	.check ol {
+		padding-left: 22px;
+	}
+	.check li {
+		margin-bottom: var(--ll-space-md);
+	}
+	.check a,
+	.jump a {
+		color: var(--ll-chicago-20);
+		text-underline-offset: 2px;
 	}
 	.bar {
 		position: sticky;
@@ -200,10 +251,9 @@
 		align-items: center;
 		min-height: 44px;
 		font-size: 15px;
-		color: var(--ll-london-20);
 	}
 	.jump a:hover {
-		color: var(--ll-chicago-20);
+		color: var(--ll-chicago-10);
 	}
 	.work {
 		display: grid;

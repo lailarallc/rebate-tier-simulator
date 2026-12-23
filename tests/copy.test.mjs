@@ -85,3 +85,14 @@ test('annual reset copy (U10)', () => {
 	const v = { totalCents: 39_650_876, deltaCents: 0, nearCliffDistributors: 6, topTierDistributors: 9, reset: 'annual' };
 	assert.equal(copy.compactVerdict(v), 'Pays $396,508.76 · same as published · 6 within reach · 9 at Tier 4 · annual reset');
 });
+
+test('who gains and who loses (2027 refresh)', () => {
+	assert.equal(copy.gainLine(0, 0), 'No distributor gains');
+	assert.equal(copy.gainLine(1, 12_345), '1 distributor, +$123.45 in all');
+	assert.equal(copy.gainLine(7, 1_234_500), '7 distributors, +$12,345.00 in all');
+	assert.equal(copy.loseLine(0, 0), 'No distributor loses');
+	assert.equal(copy.loseLine(1, 12_345), '1 distributor, -$123.45 in all');
+	assert.equal(copy.loseLine(4, 1_234_500), '4 distributors, -$12,345.00 in all');
+	assert.equal(copy.unchangedLine(20, 20), 'All 20 distributors');
+	assert.equal(copy.unchangedLine(9, 20), '9 of 20 distributors');
+});

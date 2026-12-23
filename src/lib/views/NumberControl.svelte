@@ -97,8 +97,8 @@
 	.control-value {
 		font-family: var(--ll-serif);
 		font-size: 20px;
-		font-weight: 700;
-		color: var(--ll-london-5);
+		font-weight: 600;
+		color: var(--ll-chicago-10);
 		font-variant-numeric: tabular-nums;
 	}
 	.control-row {

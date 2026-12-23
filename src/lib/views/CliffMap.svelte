@@ -57,7 +57,7 @@
 </script>
 
 <section class="cliff" id="cliff-map" aria-labelledby="cliff-title">
-	<h2 id="cliff-title" class="ll-section-title">Who sits just short of a threshold</h2>
+	<h2 id="cliff-title" class="ll-section-title">Who Sits Just Short of a Threshold</h2>
 	<p class="lede">
 		{annual ? 'The whole year at once, since tiers reset once a year in this design.' : 'One quarter at a time, since tiers reset every quarter.'}
 		A distributor is within reach when its volume is at least 90% of a threshold and below it. Drag a threshold and the marks move.
@@ -198,12 +198,12 @@
 		stroke-width: 1;
 	}
 	.threshold {
-		stroke: var(--ll-red-42);
+		stroke: var(--ll-hk-25);
 		stroke-width: 1.5;
 	}
 	.threshold-label {
 		font-size: 12px;
-		fill: var(--ll-red-42);
+		fill: var(--ll-hk-25);
 	}
 	.mark {
 		fill: var(--ll-chicago-20);

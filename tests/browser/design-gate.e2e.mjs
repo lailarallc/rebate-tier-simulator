@@ -296,7 +296,7 @@ test('owner copy renders verbatim; no placeholder remains', async () => {
 	assert.ok(text.includes(INTRO), 'intro');
 	assert.ok(text.includes(VERDICT_SENTENCE), 'verdict sentence');
 	assert.equal(text.match(/\[MAX:[^\]]*\]/g), null);
-	assert.match(text, /What the sources say/);
+	assert.match(text, /What the Sources Say/);
 	await context.close();
 });
 
