@@ -32,4 +32,4 @@ npm run dev
 
 ---
 
-Built by [Lailara LLC](https://lailarallc.com) — data hygiene and analytics consulting for specialty food brands scaling into national retail.
+Built by [Lailara LLC](https://lailarallc.com): data operations, data and process hygiene, and business intelligence.
