@@ -170,3 +170,15 @@ persists if Reset leaves the value unchanged; scope/quarter/sort not in the URL.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-24 10:42
+
+**What changed:** Voice v3 replaces the Economist style bullet.
+
+**Why:** Shawn approved voice v3 on 2026-12-23; it replaces the Economist voice.
+
+**State:** `CLAUDE.md` only; no code or figure changed. The repo's own rule stays in the bullet.
+
+**Next:** Nothing open from this change.
+
+---
