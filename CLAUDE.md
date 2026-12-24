@@ -40,8 +40,12 @@ FAILURES.md as relevant.
 
 ## Voice and standards
 
-- Economist-style: declarative, concrete, figures from the engine (house README standard). No
-  "this tool helps" framing.
+- Voice v3: read lailara-blog-engine\docs\voice-guide.md and its
+  specimens before writing any copy a visitor can see. A working
+  consultant showing a peer her work and inviting them to check it.
+  Clear, direct, warm. Never sarcastic, never stuffy.
+  Figures from the engine (house README standard). No "this tool helps"
+  framing.
 - No marketing voice or consultant filler ("leverage," "synergy,"
   "best-in-class," "unlock," "drive value")
 - No hedging that softens a real finding
