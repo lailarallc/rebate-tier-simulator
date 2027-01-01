@@ -16,6 +16,7 @@
 	<p class="ll-headline-number total" data-testid="total">{formatCents(result.totalCents)}</p>
 	<p class="change change-{state}" data-testid="change">{changeLine(result.deltaCents)}</p>
 	<p class="counted"><span class="tag">Counted</span> from each distributor's 2025 volume under the rules as they are set now.</p>
+	<p class="counted">Galewick Climate Systems is an invented company, and its figures are a synthetic dataset.</p>
 	{#if result.reset === 'annual'}<p class="annual-note" data-testid="annual-note">{annualUnanchored}</p>{/if}
 	<div class="gainlose" aria-labelledby="gainlose-title">
 		<h2 id="gainlose-title" class="gl-title">Who Gains, Who Loses, and What the Move Costs</h2>
