@@ -102,18 +102,18 @@
 
 <!-- Not .lailara-container: its 640px rule sets overflow-x: hidden, which breaks the sticky verdict bar. -->
 <div class="page">
-	<header class="intro ll-column">
-		<h1 class="title">Threshold Math</h1>
-		<p class="intro-text">{INTRO}</p>
-		<p class="intro-text mine">
-			I wrote the arithmetic behind this page to match Payout Math and Reserve Math to the cent. Move one rule and
-			the page counts who is paid more, who is paid less, and what the move costs. Galewick Climate Systems is an
-			invented company, and its figures are a synthetic dataset.
-		</p>
-	</header>
+	<h1 class="title">Threshold Math</h1>
 
 	<div bind:this={verdictEl}>
 		<Verdict {result} {design} {reason} onexample={(value) => change({ field: 'threshold', tier: 2, value }, true)} />
+	</div>
+
+	<div class="intro ll-column">
+		<p class="intro-text">{INTRO}</p>
+		<p class="intro-text mine">
+			I wrote the arithmetic behind this page to match Payout Math and Reserve Math to the cent. Move one rule and
+			the page counts who is paid more, who is paid less, and what the move costs.
+		</p>
 	</div>
 
 	<div class="bar" class:shown={barVisible} aria-hidden={!barVisible}>
@@ -178,10 +178,9 @@
 	}
 	.title {
 		font-family: var(--ll-serif);
-		font-size: 44px;
+		font-size: 24px;
 		font-weight: 600;
-		letter-spacing: -0.01em;
-		line-height: 1.1;
+		line-height: 1.2;
 		color: var(--ll-chicago-10);
 		margin: 0 0 var(--ll-space-sm);
 	}
@@ -285,9 +284,6 @@
 	@media (max-width: 640px) {
 		.page {
 			padding: var(--ll-space-xl) 16px;
-		}
-		.title {
-			font-size: 30px;
 		}
 		.bar {
 			margin: 0 -16px;
